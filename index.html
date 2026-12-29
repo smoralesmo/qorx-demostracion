@@ -177,6 +177,7 @@ textarea{font:14px/1.6 var(--mono);min-height:190px;resize:vertical}label.c{disp
 .desl{display:grid;grid-template-columns:110px minmax(0,1fr) 42px;gap:12px;align-items:center;min-height:44px}.desl input{accent-color:var(--marino);width:100%;height:32px}.desl b{font-family:var(--mono);text-align:right}
 .fila{grid-template-columns:12px minmax(0,1.5fr) auto}.fila .estado{white-space:normal;text-align:end}
 .pie{color:var(--suave);font-size:13px;margin:26px 0 0;border-top:1px solid var(--linea);padding-top:14px}.pie button{border:0;background:none;color:var(--azul);font-weight:600;padding:8px 0;min-height:44px}
+.asis-nota{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--azul-f);border-radius:16px;padding:10px 14px;margin:0 0 14px;font-size:14px}.asis-nota svg{flex:none;color:var(--azul)}.asis-nota p{margin:0;flex:1 1 240px;min-width:0}.asis-nota b{color:var(--azul)}.asis-nota .btn{flex:none}
 .item{color:inherit}.cifras .et .dot{vertical-align:0}.pild{line-height:1.5}
 .caja table.stack td:first-child b{white-space:normal}
 .form.ancho{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -217,7 +218,7 @@ textarea{font:14px/1.6 var(--mono);min-height:190px;resize:vertical}label.c{disp
 <div class="entrar"><a class="marca" href="#cartera"><span class="nombre"><svg xmlns="http://www.w3.org/2000/svg" viewBox="340 170 1340 400" class="qx" role="img" aria-label="Qorx"><defs><linearGradient id="qx-a" x1="350" y1="175" x2="800" y2="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0d5bb5"/><stop offset=".55" stop-color="#0b3f86"/><stop offset="1" stop-color="#0a2a5e"/></linearGradient><linearGradient id="qx-b" x1="560" y1="410" x2="800" y2="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0b4f9c"/><stop offset="1" stop-color="#0aa0f2"/></linearGradient></defs><path fill="url(#qx-a)" fill-rule="evenodd" d="M462 175H682A112 112 0 0 1 794 287V448A112 112 0 0 1 682 560H462A112 112 0 0 1 350 448V287A112 112 0 0 1 462 175ZM514 268A56 56 0 0 0 458 324V416A56 56 0 0 0 514 472H600L548 408H662L692 440V324A56 56 0 0 0 636 268Z"/><path fill="url(#qx-b)" d="M548 408H662L810 560H692Z"/><path fill="currentColor" transform="translate(804 560) scale(1.274 1.274)" d="M131.46 6.3Q97.22999999999999 6.3 71.39999999999999 -9.03Q45.57 -24.36 31.185000000000002 -51.345Q16.8 -78.33 16.8 -113.39999999999999Q16.8 -148.89 31.5 -175.875Q46.199999999999996 -202.85999999999999 72.03 -217.98Q97.86 -233.1 131.46 -233.1Q165.69 -233.1 191.625 -217.76999999999998Q217.56 -202.44 232.05 -175.45499999999998Q246.54 -148.47 246.54 -113.39999999999999Q246.54 -78.11999999999999 231.945 -51.13499999999999Q217.35 -24.15 191.415 -8.924999999999999Q165.48 6.3 131.46 6.3ZM131.46 -47.04Q158.97 -47.04 172.515 -65.625Q186.06 -84.21 186.06 -113.39999999999999Q186.06 -143.64 172.305 -161.7Q158.54999999999998 -179.76 131.46 -179.76Q112.77 -179.76 100.8 -171.36Q88.83 -162.96 83.055 -148.05Q77.28 -133.14 77.28 -113.39999999999999Q77.28 -82.95 91.035 -64.995Q104.78999999999999 -47.04 131.46 -47.04Z M286.73999999999995 0.0V-226.79999999999998H337.14V-171.35999999999999L331.67999999999995 -178.5Q336.09 -190.26 343.43999999999994 -199.92Q350.78999999999996 -209.57999999999998 361.5 -215.88Q369.68999999999994 -220.92 379.34999999999997 -223.755Q389.01 -226.59 399.29999999999995 -227.325Q409.59 -228.06 419.88 -226.79999999999998V-173.45999999999998Q410.42999999999995 -176.4 397.93499999999995 -175.45499999999998Q385.43999999999994 -174.51 375.35999999999996 -169.68Q365.28 -165.06 358.34999999999997 -157.39499999999998Q351.41999999999996 -149.73 347.84999999999997 -139.33499999999998Q344.28 -128.94 344.28 -115.92V0.0Z M428.58 0.0 509.64 -114.66 430.26 -226.79999999999998H497.46L542.8199999999999 -159.6L587.34 -226.79999999999998H654.54L575.16 -114.66L656.64 0.0H589.44L542.8199999999999 -69.72L495.78 0.0Z"/><path fill="#0a9cf0" d="M1625 202C1632 236 1640 244 1673 251C1640 258 1632 266 1625 299C1618 266 1610 258 1577 251C1610 244 1618 236 1625 202Z"/></svg><span id="marca" hidden></span></span><small>SEGUROS</small></a><button type="button" class="btn sec" id="entrar-mas" aria-expanded="false"><span id="entrar-rol">Demostración</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><span class="et">Demostración · entrar como</span><div class="seg" role="group" aria-label="Entrar como"><button data-rol="agente">Agente</button><button data-rol="despacho">Despacho</button><button data-rol="admin">Administrador</button></div><div id="opc"></div><button id="tour-btn" class="btn sec">Ver el recorrido</button></div>
 <header class="sup">
   <nav class="tabs" id="menu" aria-label="Secciones"></nav>
-<form id="pide" class="buscar solo-agente" role="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 1.900-5.600 1.900L12 18.500l-1.900-5.700-5.600-1.900L10.100 9z"/></svg><input type="text" id="pide-t" maxlength="500" placeholder="Pregunte a su cartera" aria-label="Pregúntele a su cartera"><button class="oculto-v">Preguntar</button></form>
+<form id="pide" class="buscar solo-agente" role="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500 13.900 9l5.600 1.900-5.600 1.900L12 18.500l-1.900-5.700-5.600-1.900L10.100 9z"/></svg><input type="text" id="pide-t" maxlength="500" placeholder="Pregúntele a su asistente" aria-label="Pregúntele a su asistente"><button class="oculto-v">Preguntar</button></form>
   <div class="usuario"><span class="av" id="u-av"></span><div><b id="u-quien"></b><small id="u-sub"></small></div></div>
 </header>
 <div class="cuerpo">
@@ -361,7 +362,7 @@ function cobro(p, hoy) {
   if (d >= 0) return { ...b, nivel: 'amarillo', texto: d === 0 ? 'Se cobra hoy' : `Se cobra en ${d} día${d === 1 ? '' : 's'}` };
   if (hoy > limite) return { ...b, nivel: 'rojo', texto: `La gracia terminó el ${dicho(limite)}`, accion: `Confirme hoy con la aseguradora si la póliza sigue vigente: puede avisar la terminación hasta el ${dicho(masHabiles(limite, 5))}.` };
   const q = habilesHasta(hoy, limite);
-  return { ...b, nivel: q <= 2 ? 'rojo' : 'naranja', texto: q === 0 ? 'Hoy es el último día de gracia' : `Atrasada: quedan ${q} día${q === 1 ? '' : 's'} hábil${q === 1 ? '' : 'es'} de gracia`, accion: `Cobrar antes del ${dicho(limite)}. Mientras dure la gracia, la cobertura sigue.` };
+  return { ...b, nivel: q <= 2 ? 'rojo' : 'naranja', texto: q === 0 ? 'Hoy es el último día de gracia' : `Atrasada: queda${q === 1 ? '' : 'n'} ${q} día${q === 1 ? '' : 's'} hábil${q === 1 ? '' : 'es'} de gracia`, accion: `Cobrar antes del ${dicho(limite)}. Mientras dure la gracia, la cobertura sigue.` };
 }
 // ── Renovación: quien no quiera prorrogar avisa al menos un mes antes (art. 14) ──
 function renovacion(p, hoy) {
@@ -477,7 +478,7 @@ function cruzada(c, polizas) {
   return o.map(([ramo, por]) => ({ cliente: c.id, ramo, por, ...permiso(c, 'venta') }));
 }
 // ── Mensajes ──
-const saludo = (c, agente) => `Buenas, ${c.empresa ? 'estimados de ' : ''}${c.empresa ? c.n : c.n.split(' ')[0]}. Le escribe ${agente}, su agente de seguros.`;
+const saludo = (c, agente) => `Buenas, ${c.empresa ? 'estimados de ' : ''}${c.empresa ? c.n.replace(/\.$/, '') : c.n.split(' ')[0]}. Le escribe ${agente}, su agente de seguros.`;
 const cuandoCuota = (t) => `${t.nivel === 'amarillo' || t.nivel === 'verde' ? 'vence' : 'venció'} el ${dicho(t.fecha)}`;
 const avisoGracia = (t) => (/^La gracia/.test(t.texto) ? 'El plazo de gracia ya terminó, así que quiero revisar hoy mismo con usted cómo queda la póliza.' : `Para no arriesgar la cobertura, el pago debe entrar a más tardar el ${dicho(t.limite)}.`);
 const alzaDe = (p) => (p.alza ? `, un ${p.alza} % más que este año` : '');
@@ -749,16 +750,21 @@ function importar(filas, { representa, polizas, clientes, hoy, mapa } = {}) {
 // Carga única de prospectos en la puesta en marcha. Solo cuenta como permiso si la hoja trae la fecha en que se dio por escrito.
 const PROS = { prox: /^(fecha (del |de )?)?(proximo (contacto|seguimiento)|volver a (llamar|contactar))$/, permiso: /^(fecha (del |de )?)?(permiso|consentimiento|autorizacion)( escrito| para ofertas)?$/, tel: /tel|celular|whatsapp/, correo: /correo|mail/, origen: /origen|fuente/, ramo: /ramo|interes|seguro/, valor: /prima|valor|monto/, nota: /nota|observa|comentario/, n: /nombre|cliente|contacto|razon/ };
 const aOrigen = (v) => { const t = llano(v); return /refer|recomend/.test(t) ? 'referido' : /web|pagina|internet/.test(t) ? 'web' : /red|facebook|instagram|tiktok/.test(t) ? 'redes' : /feria|evento/.test(t) ? 'feria' : 'base'; };
-function importarProspectos(filas, { existentes = [], hoy } = {}) {
+// Quien pidió que no le contacten se reconoce por una huella de su correo y su teléfono: se guarda la huella y la fecha, no el nombre.
+const huella = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619) >>> 0; return h.toString(36); };
+const huellas = (x) => { const c = String(x.correo || '').trim().toLowerCase(), t = String(x.tel || '').replace(/\D/g, ''); return [c && huella(`c:${c}`), t.length >= 8 && huella(`t:${t.slice(-8)}`)].filter(Boolean); };
+// Solo un permiso escrito posterior a esa solicitud vuelve a habilitar el contacto.
+const vetado = (x, vetos = {}) => huellas(x).some((h) => vetos[h] && !(x.permiso && x.permiso > vetos[h]));
+function importarProspectos(filas, { existentes = [], hoy, vetos = {} } = {}) {
   let h = -1, m = {};
   for (let i = 0; i < Math.min(12, filas.length) && h < 0; i++) {
     const x = {}; (filas[i] || []).forEach((c, j) => { const t = llano(c), k = t && Object.keys(PROS).find((k) => !(k in x) && PROS[k].test(t)); if (k) x[k] = j; });
     if ('n' in x) { h = i; m = x; }
   }
-  if (h < 0) return { faltan: ['nombre'], listos: [], repetidos: [], errores: [] };
+  if (h < 0) return { faltan: ['nombre'], listos: [], repetidos: [], errores: [], vetados: [] };
   const vistos = new Set(), marca = (x) => [x.n && `n:${llano(x.n)}`, clave(x.tel).length >= 8 && `t:${clave(x.tel).slice(-8)}`, x.correo && `c:${x.correo.toLowerCase()}`].filter(Boolean);
   for (const x of existentes) for (const k of marca(x)) vistos.add(k);
-  const listos = [], repetidos = [], errores = [];
+  const listos = [], repetidos = [], errores = [], vetados = [];
   filas.slice(h + 1, h + 5001).forEach((f, i) => {
     if (!f?.some((x) => String(x ?? '').trim())) return;
     const g = (k) => (k in m ? f[m[k]] : ''), t = (k, n) => String(g(k) ?? '').replace(/\s+/g, ' ').trim().slice(0, n), fila = h + i + 2;
@@ -767,9 +773,10 @@ function importarProspectos(filas, { existentes = [], hoy } = {}) {
     const k = marca(x); if (k.some((y) => vistos.has(y))) { repetidos.push({ fila, n: x.n }); return; }
     k.forEach((y) => vistos.add(y));
     const fecha = aFecha(g('permiso')), valor = aMonto(g('valor')), prox = aFecha(g('prox'));
-    listos.push({ ...x, prox: prox || '', permiso: fecha && fecha <= hoy ? fecha : null, valor: valor > 0 ? Math.round(valor) : 0 });
+    const p = { ...x, prox: prox || '', permiso: fecha && fecha <= hoy ? fecha : null, valor: valor > 0 ? Math.round(valor) : 0 };
+    if (vetado(p, vetos)) vetados.push({ fila, n: p.n }); else listos.push(p);
   });
-  return { faltan: [], listos, repetidos, errores };
+  return { faltan: [], listos, repetidos, errores, vetados };
 }
 function leerCSV(t) {
   t = String(t).replace(/^\ufeff/, ''); const l1 = t.split('\n')[0], sep = [';', '\t', ','].sort((a, b) => l1.split(b).length - l1.split(a).length)[0], o = [[]]; let c = '', q = false;
@@ -927,6 +934,224 @@ function extrasDe(texto) {
   return o;
 }
 
+// El asistente: dice en orden de urgencia lo que la cartera tiene pendiente y lleva el seguimiento por correo o WhatsApp.
+// Son reglas a la vista, sin IA. Nada se envía solo: quien entra revisa y envía.
+
+
+
+
+
+const CADENCIA = { recordar: 2, llamar: 4, porDia: 10 };
+const nDe = (n, uno, varios = uno + 's') => `${n} ${n === 1 ? uno : varios}`;
+const unidos = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l.at(-1)}` : l[0] || '');
+const diaHabil = (iso) => { let f = iso; while (!esHabil(f)) f = masDias(f, 1); return f; };
+const enPolizas = (filas) => { const l = filas.filter((f) => f.estado === 'falta' || f.estado === 'menos').map((f) => f.poliza); return `${l.length === 1 ? 'la póliza' : 'las pólizas'} ${unidos(l)}`; };
+const nombreEn = (d, id) => d.clientes.find((c) => c.id === id)?.n || 'Cliente';
+const sinPermiso = (d) => d.prospectos.filter((p) => abierta(p) && !permiso(p, 'venta').ok).length;
+
+// ── Secuencia: día 0 correo, día 2 recordatorio, día 4 llamada ──
+// Lo que cae en fin de semana o feriado pasa al día hábil siguiente. Si la persona responde, la secuencia termina.
+function pasoSec(s, hoy, cad = CADENCIA) {
+  const x = s || {};
+  if (x.respondio || x.llamada) return null;
+  if (!x.correo) return { paso: 'correo', vence: hoy };
+  const llamar = diaHabil(masDias(x.correo, cad.llamar));
+  if (!x.recordatorio) return hoy < llamar ? { paso: 'recordatorio', vence: diaHabil(masDias(x.correo, cad.recordar)) } : { paso: 'llamada', vence: llamar };
+  const despues = diaHabil(masDias(x.recordatorio, Math.max(1, cad.llamar - cad.recordar)));
+  return { paso: 'llamada', vence: despues > llamar ? despues : llamar };
+}
+// La secuencia vuelve a empezar cuando aparece un pendiente que todavía no se había escrito.
+const vigente = (s, ks) => (s && ks.every((k) => (s.ks || []).includes(k)) ? s : {});
+
+// Prospectos con permiso: los nuevos, los que ya empezaron la secuencia y los que llevan más de un mes sin contacto.
+function deProspecto(p, hoy, cad) {
+  if (!abierta(p) || !permiso(p, 'venta').ok) return null;
+  const retomar = p.etapa !== 'nuevo' && !p.prox && !!p.ultimo && entre(p.ultimo, hoy) > 30;
+  const empieza = (p.etapa === 'nuevo' || retomar) && (!p.prox || p.prox <= hoy);
+  const b = { tipo: 'prospecto', clave: p.id, nombre: p.n, tel: p.tel || '', correo: p.correo || '', puntos: prioridad(p, hoy).puntos, retomar };
+  const x = p.sec?.correo || empieza ? pasoSec(p.sec, hoy, cad) : null;
+  if (x) {
+    const motivo = x.paso === 'recordatorio' ? `Le escribió el ${dicho(p.sec.correo)} y no ha contestado.`
+      : x.paso === 'llamada' ? `No contestó ${p.sec.recordatorio ? 'el correo ni el recordatorio' : 'el correo'}: llámele.`
+        : retomar ? `${p.ramo || 'Seguro por definir'}. Sin contacto desde el ${dicho(p.ultimo)}.` : `${p.ramo || 'Seguro por definir'}. Prospecto nuevo, con permiso.`;
+    return { ...b, ...x, s: p.sec || {}, nivel: x.vence < hoy ? 'rojo' : 'naranja', motivo };
+  }
+  const t = turno(p, hoy);
+  return t ? { ...b, tipo: 'turno', paso: 'llamada', vence: p.prox, s: p.sec || {}, nivel: t.nivel, motivo: `${p.ramo || 'Seguro por definir'}. Quedó de volver a llamarle el ${dicho(p.prox)}.` } : null;
+}
+// Clientes con una cuota o una renovación que toca avisar: un solo mensaje por persona.
+function deClientes(d, hoy, cad, ctx, T) {
+  const toca = (a) => a.nivel !== 'verde' && (a.nivel === 'rojo' || REGLAS.some((r) => ctx.reglas.includes(r.id) && r.f(a, hoy)));
+  const pend = T.avisos.filter(toca);
+  return d.clientes.flatMap((c) => {
+    const l = pend.filter((a) => a.cliente === c.id); if (!l.length) return [];
+    const ks = l.map((a) => `${a.tipo}|${a.poliza}|${a.fecha}`), s = vigente(ctx.segCli[c.id], ks), x = pasoSec(s, hoy, cad); if (!x) return [];
+    const que = unidos(l.map((a) => `${a.tipo === 'cobro' ? 'la cuota' : 'la renovación'} de ${a.poliza}`));
+    const motivo = x.paso === 'correo' ? `Pendiente ${que}. ${l[0].texto}.` : x.paso === 'recordatorio' ? `Le escribió el ${dicho(s.correo)} y sigue pendiente ${que}.` : `Sigue pendiente ${que}: llámele.`;
+    return [{ tipo: 'cliente', clave: c.id, nombre: c.n, tel: c.tel || '', correo: c.correo || '', ...x, s, ks, avisos: l, nivel: l[0].nivel, motivo }];
+  });
+}
+// ── Con la aseguradora: comisiones, plazos que corren de su lado y cambios en listas ──
+const asegDe = (d, t) => todas(d).find((p) => p.id === t.poliza)?.aseg || d.polizas.find((p) => p.cliente === t.cliente)?.aseg || Object.values(d.representa).find(Boolean);
+function pendientesCon(d, aseg, hoy, ctx, T, s) {
+  const l = [];
+  if (ctx.ver.comisiones) {
+    const r = conciliarTodo(d).porAseg.find((x) => x.aseg === aseg), abiertos = ctx.reclamos.filter((x) => x.aseg === aseg && x.estado !== 'pagado'), nov = abiertos.find((x) => x.mes === 'noviembre'), k = 'com|noviembre';
+    if (r?.porReclamar && !nov) l.push({ k, monto: r.porReclamar, t: `Comisiones de noviembre: encontré ${colones(r.porReclamar)} de diferencia en ${enPolizas(r.filas)}.` });
+    else if (nov && (ORDEN[seguimiento(nov, hoy).nivel] <= 1 || s?.ks?.includes(k))) l.push({ k, t: `Mi reclamo de comisiones de noviembre por ${colones(nov.monto)}, enviado el ${dicho(nov.fecha)}, sigue pendiente.` });
+    for (const x of abiertos.filter((y) => y !== nov && ORDEN[seguimiento(y, hoy).nivel] <= 1)) l.push({ k: `rec|${x.id}`, t: `Mi reclamo de comisiones de ${x.mes} por ${colones(x.monto)}, enviado el ${dicho(x.fecha)}, sigue pendiente.` });
+  }
+  if (ctx.ver.tramites) for (const t of T.tramites) if (!t.listo && t.quien === 'La aseguradora' && ORDEN[t.nivel] <= 1 && asegDe(d, t) === aseg) l.push({ k: `tr|${t.id}`, t: `${t.n}${t.poliza ? ` (${t.poliza})` : ''}: el plazo de ley ${hoy > t.limite ? 'venció' : 'vence'} el ${dicho(t.limite)}.` });
+  for (const p of d.polizas.filter((x) => x.aseg === aseg)) {
+    const q = porAvisar(p); if (!(q.altas.length + q.bajas.length)) continue;
+    l.push({ k: `lis|${p.id}|${q.altas.length}|${q.bajas.length}`, t: `Cambios en la lista de la póliza ${p.id}: ${unidos([q.altas.length && nDe(q.altas.length, 'ingreso'), q.bajas.length && nDe(q.bajas.length, 'salida')].filter(Boolean))}. Les envío el detalle aparte.` });
+  }
+  return l;
+}
+function deAseguradoras(d, hoy, cad, ctx, T) {
+  return aseguradorasDe(d).flatMap((a) => {
+    const previa = ctx.segAseg[a], items = pendientesCon(d, a, hoy, ctx, T, previa); if (!items.length) return [];
+    const ks = items.map((x) => x.k), s = vigente(previa, ks), x = pasoSec(s, hoy, cad); if (!x) return [];
+    const correo = ctx.mail?.[a] || '', motivo = x.paso === 'correo' ? `${nDe(items.length, 'asunto pendiente', 'asuntos pendientes')}, en un solo correo.${correo ? '' : ' Guarde el correo de su contacto en Aseguradoras y sale ya dirigido.'}` : x.paso === 'recordatorio' ? `Les escribió el ${dicho(s.correo)} y no han contestado.` : 'No han contestado: llámeles.';
+    return [{ tipo: 'aseguradora', clave: a, nombre: a, tel: '', correo, ...x, s, ks, items, nivel: 'naranja', motivo }];
+  });
+}
+// Los primeros correos a prospectos se reparten: no más de «porDia», y los demás pasan a los días hábiles que siguen.
+function repartir(pros, d, hoy, porDia) {
+  let n = d.prospectos.filter((p) => p.sec?.correo === hoy).length, f = hoy;
+  for (const x of pros.filter((y) => y.paso === 'correo').sort((a, b) => b.puntos - a.puntos)) {
+    while (n >= porDia) { f = diaHabil(masDias(f, 1)); n = 0; }
+    x.vence = f; n++; if (f > hoy) x.nivel = 'amarillo';
+  }
+  return pros;
+}
+// Todo lo que hay que escribir o llamar: primero lo que toca hoy (clientes, aseguradoras y prospectos), después lo que viene.
+function porEscribir(d, hoy, ctx) {
+  const cad = ctx.cad || CADENCIA, T = tablero(d, hoy), O = { cliente: 0, aseguradora: 1, prospecto: 2, turno: 2 };
+  const pros = ctx.ver.prospectos ? repartir(d.prospectos.map((p) => deProspecto(p, hoy, cad)).filter(Boolean), d, hoy, cad.porDia || CADENCIA.porDia) : [];
+  const ya = (x) => (x.vence <= hoy ? 1 : 0);
+  return [...deClientes(d, hoy, cad, ctx, T), ...deAseguradoras(d, hoy, cad, ctx, T), ...pros]
+    .sort((a, b) => ya(b) - ya(a) || (ya(a) ? O[a.tipo] - O[b.tipo] || ORDEN[a.nivel] - ORDEN[b.nivel] || (b.puntos || 0) - (a.puntos || 0) : a.vence.localeCompare(b.vence)));
+}
+
+// ── Mensajes ──
+const esNegocio = (n) => pareceEmpresa(n) || /^(asociaci[oó]n|boutique|cl[ií]nica|colegio|condominio|constructora|cooperativa|corporaci[oó]n|distribuidora|farmacia|ferreter[ií]a|gimnasio|grupo|hostal|hotel|iglesia|[oó]pticas|panader[ií]a|residencial|restaurante|soda|taller)(\s|$)/i.test(n);
+const hola = (n) => (/\d/.test(n) ? 'Buenas.' : esNegocio(n) ? `Buenas, estimados de ${n.replace(/\.$/, '')}.` : `Buenas, ${n.split(' ')[0]}.`);
+// El mensaje de cada paso. A un prospecto se le dice quién escribe y cómo pedir que no le escriban más.
+function mensajeDe(x, d, ctx) {
+  if (x.tipo === 'prospecto' || x.tipo === 'turno') {
+    const p = d.prospectos.find((y) => y.id === x.clave), suyas = [...new Set(Object.values(d.representa).filter(Boolean))], aseg = d.representa[p.ramo] || (suyas.length === 1 ? suyas[0] : '');
+    const cargo = `agente de seguros${tipoAgente(d.representa) === 'exclusivo' ? ' exclusivo' : ''}${aseg ? ` de ${aseg}` : ''}`, sobre = p.ramo ? `su seguro de ${p.ramo.toLowerCase()}` : 'sus seguros';
+    const fin = `Si prefiere que no le escriba más, respóndame y no vuelvo a hacerlo.\n\n${ctx.agente}`;
+    if (x.paso === 'recordatorio') return { asunto: `Seguimiento: ${sobre}`, cuerpo: `${hola(p.n)}\n\nLe escribe ${ctx.agente}, ${cargo}. Hace unos días le escribí sobre ${sobre} y quería saber si tuvo oportunidad de verlo. ¿Le queda bien que le llame esta semana?\n\n${fin}` };
+    const pregunta = x.retomar ? `Hace un tiempo conversamos sobre ${sobre}. ¿Todavía le interesa que le prepare una opción?` : `Quisiera ayudarle con ${sobre}. ¿Le queda bien una llamada de 10 minutos esta semana para conocer qué necesita y prepararle una cotización?`;
+    return { asunto: `Sobre ${sobre}`, cuerpo: `${hola(p.n)}\n\nLe escribe ${ctx.agente}, ${cargo}. ${pregunta}\n\n${fin}` };
+  }
+  if (x.tipo === 'cliente') {
+    const c = d.clientes.find((y) => y.id === x.clave), texto = mensajeUnico(x.avisos, c, d.polizas, ctx.agente), a = x.avisos[0];
+    const base = x.avisos.length === 1 ? `${a.tipo === 'cobro' ? 'cobro' : 'renovación'} de su póliza ${a.poliza}` : `${x.avisos.length} pendientes de sus pólizas`;
+    return x.paso === 'recordatorio' ? { asunto: `Recordatorio: ${base}`, cuerpo: texto.replace('su agente de seguros.', 'su agente de seguros. Le vuelvo a escribir para que no se le pase.') } : { asunto: base[0].toUpperCase() + base.slice(1), cuerpo: texto };
+  }
+  const otra = x.paso === 'recordatorio';
+  return { asunto: `${otra ? 'Recordatorio: pendientes' : 'Pendientes'} de mi cartera, ${ctx.agente}`, cuerpo: `Buenas, estimados de ${x.clave}.\n\nLes escribe ${ctx.agente}${ctx.numero ? `, agente N.º ${ctx.numero}` : ''}. ${otra ? 'Les vuelvo a escribir porque sigue pendiente' : 'Les detallo lo que tengo pendiente con ustedes'}:\n\n${x.items.map((i, n) => `${n + 1}. ${i.t}`).join('\n')}\n\n¿Me ayudan a revisarlo? Muchas gracias.\n\n${ctx.agente}` };
+}
+
+// ── Parte del día ──
+function parteDelDia(d, hoy, ctx) {
+  const T = tablero(d, hoy), K = revisarCumplimiento(d, hoy), nom = (id) => nombreEn(d, id), pol = (id) => todas(d).find((p) => p.id === id);
+  const items = [], pon = (area, nivel, titulo, detalle, ir) => items.push({ area, nivel, titulo, detalle, ir });
+  for (const a of T.avisos) {
+    if (ORDEN[a.nivel] > 1) continue;
+    if (a.tipo === 'cobro') pon('Cobro', a.nivel, `Cuota de ${colones(a.monto)} de ${nom(a.cliente)}`, `${a.poliza}. ${a.texto}.`, 'c-' + a.cliente);
+    else pon('Renovación', a.nivel, `Renovación de ${pol(a.poliza).ramo.toLowerCase()} de ${nom(a.cliente)}`, `${a.poliza}. ${a.texto}.`, 'c-' + a.cliente);
+  }
+  if (ctx.ver.tramites) for (const t of T.tramites) if (!t.listo && ORDEN[t.nivel] <= 1) pon('Plazo de ley', t.nivel, `${t.n}: ${nom(t.cliente)}`, `${t.texto}. ${t.art}.`, 'c-' + t.cliente);
+  const atrasos = K.avisos.filter((a) => ORDEN[a.nivel] <= 1), exps = atrasos.filter((a) => a.t.startsWith('Expediente'));
+  for (const a of atrasos.filter((y) => !y.t.startsWith('Expediente'))) pon('Cumplimiento', a.nivel, a.t, a.poliza ? 'Entréguela y anótelo en Cumplimiento.' : 'Se resuelve en Cumplimiento.', 'cumplimiento');
+  if (exps.length) pon('Cumplimiento', exps[0].nivel, `${nDe(exps.length, 'expediente')} con documentos atrasados`, `Empiece por ${nom(exps[0].cliente)}, ${exps[0].poliza}.`, 'cumplimiento');
+  if (ctx.ver.comisiones) {
+    const r = conciliarTodo(d), abiertos = ctx.reclamos.filter((x) => x.estado !== 'pagado'), ya = new Set(abiertos.filter((x) => x.mes === 'noviembre').map((x) => x.aseg)), falta = r.porAseg.filter((x) => x.porReclamar && !ya.has(x.aseg)), suma = falta.reduce((s, x) => s + x.porReclamar, 0);
+    if (suma) pon('Comisiones', 'naranja', `Le deben ${colones(suma)} de noviembre`, `${unidos(falta.map((x) => x.aseg))}. El reclamo ya está escrito.`, 'comisiones');
+    for (const x of abiertos) { const s = seguimiento(x, hoy); if (ORDEN[s.nivel] <= 1) pon('Comisiones', s.nivel, `Insista por ${colones(x.monto)} a ${x.aseg}`, `${s.texto}.`, 'comisiones'); }
+  }
+  const cola = porEscribir(d, hoy, ctx), deHoy = cola.filter((x) => x.vence <= hoy), mensajes = deHoy.filter((x) => x.paso !== 'llamada'), llamadas = deHoy.filter((x) => x.paso === 'llamada');
+  if (mensajes.length) pon('Seguimiento', 'naranja', `${nDe(mensajes.length, 'mensaje')} por enviar hoy`, 'Ya están escritos: revise y envíe.', 'asistente');
+  if (llamadas.length) pon('Seguimiento', 'naranja', `${nDe(llamadas.length, 'llamada')} por hacer hoy`, `${unidos(llamadas.slice(0, 3).map((x) => x.nombre))}${llamadas.length > 3 ? ' y otros' : ''}.`, 'asistente');
+  const mudos = d.clientes.filter((c) => !c.correo && !c.tel).length, sinP = d.clientes.filter((c) => !c.permiso).length;
+  if (mudos) pon('Datos', 'amarillo', `${nDe(mudos, 'cliente')} sin correo ni teléfono`, 'Sin eso no le puedo preparar mensajes.', 'clientes');
+  if (sinP) pon('Datos', 'amarillo', `${nDe(sinP, 'cliente')} sin permiso de ofertas`, 'Pídalo por escrito antes de ofrecer otro seguro.', 'clientes');
+  if (ctx.ver.prospectos && sinPermiso(d)) pon('Datos', 'amarillo', `${nDe(sinPermiso(d), 'contacto')} sin permiso`, 'No se les envía nada hasta que lo den.', 'prospectos');
+  if (ctx.ver.fuga) { const f = d.clientes.map((c) => fuga(c, d.polizas, hoy)).filter((x) => x.puntos >= 60).sort((a, b) => b.puntos - a.puntos)[0]; if (f) pon('Cuidar clientes', 'amarillo', `${nom(f.cliente)} se le puede ir`, `${f.puntos} de 100: ${f.razones[0].toLowerCase()}.`, 'c-' + f.cliente); }
+  items.sort((a, b) => ORDEN[a.nivel] - ORDEN[b.nivel]);
+  const urgentes = items.filter((x) => x.nivel === 'rojo').length;
+  const partes = [urgentes && nDe(urgentes, 'asunto urgente', 'asuntos urgentes'), mensajes.length && nDe(mensajes.length, 'mensaje por enviar', 'mensajes por enviar'), llamadas.length && nDe(llamadas.length, 'llamada')].filter(Boolean);
+  return { items, urgentes, mensajes: mensajes.length, llamadas: llamadas.length, cola, resumen: partes.length ? `Hoy tiene ${unidos(partes)}.` : 'Hoy está al día.' };
+}
+
+// ── Lo que el asistente dice en cada pantalla ──
+function notaDe(tab, d, hoy, ctx) {
+  const T = tablero(d, hoy), nom = (id) => nombreEn(d, id), abre = (id) => ({ ir: 'c-' + id, b: 'Abrir' }), mensajes = { ir: 'asistente', b: 'Ver mensajes' };
+  const deHoy = (tipos) => porEscribir(d, hoy, ctx).filter((x) => tipos.includes(x.tipo) && x.vence <= hoy);
+  const riesgo = () => d.clientes.map((c) => fuga(c, d.polizas, hoy)).filter((x) => x.puntos >= 40).sort((a, b) => b.puntos - a.puntos);
+  const notas = {
+    clientes: () => {
+      const con = d.clientes.filter((c) => ORDEN[T.nivel[c.id]] < 3).length, u = T.avisos.find((a) => a.nivel !== 'verde'), sinP = d.clientes.filter((c) => !c.permiso).length;
+      return { t: `${nDe(d.clientes.length, 'cliente')} y ${nDe(d.polizas.length, 'póliza')}. ${con ? `${con} con algo pendiente${u ? `; lo más urgente es de ${nom(u.cliente)}` : ''}.` : 'Nadie tiene pendientes.'}${sinP ? ` ${sinP} sin permiso para ofertas.` : ''}`, ...(u ? abre(u.cliente) : {}) };
+    },
+    cobros: () => {
+      const cob = T.avisos.filter((a) => a.tipo === 'cobro'), tarde = cob.filter((a) => a.fecha < hoy), sig = cob.filter((a) => a.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+      return tarde.length ? { t: `${nDe(tarde.length, 'cuota atrasada', 'cuotas atrasadas')} por ${colones(T.atrasado)}. La más urgente es de ${nom(tarde[0].cliente)}. ${tarde[0].texto}.`, ...abre(tarde[0].cliente) } : { t: `No hay cuotas atrasadas.${sig ? ` La próxima es de ${nom(sig.cliente)}, el ${dicho(sig.fecha)}.` : ''}` };
+    },
+    vencimientos: () => {
+      const l = T.avisos.filter((a) => a.tipo === 'renovacion' && a.fecha >= hoy && entre(hoy, a.fecha) <= 30).sort((a, b) => a.fecha.localeCompare(b.fecha));
+      return l.length ? { t: `${nDe(l.length, 'póliza vence', 'pólizas vencen')} en los próximos 30 días. La primera es de ${nom(l[0].cliente)}, el ${dicho(l[0].fecha)}.`, ...abre(l[0].cliente) } : { t: 'Nada vence en los próximos 30 días.' };
+    },
+    avisos: () => {
+      const n = deHoy(['cliente']).filter((x) => x.paso !== 'llamada').length, sinC = d.clientes.filter((c) => !c.correo).length;
+      return { t: `${n ? `Tengo ${nDe(n, 'mensaje')} a clientes para hoy.` : 'Hoy no toca escribirle a ningún cliente.'}${sinC ? ` ${nDe(sinC, 'cliente')} sin correo registrado.` : ''}`, ...mensajes };
+    },
+    tramites: () => { const l = T.tramites.filter((t) => !t.listo); return l.length ? { t: `${nDe(l.length, 'trámite con plazo', 'trámites con plazo')}. El más urgente: ${l[0].n.toLowerCase()}, de ${nom(l[0].cliente)}. ${l[0].texto}.`, ...abre(l[0].cliente) } : { t: 'No hay trámites abiertos.' }; },
+    importar: () => ({ t: 'Al importar le aviso qué expedientes quedan incompletos y a quién le falta el correo.' }),
+    vender: () => {
+      const o = d.clientes.flatMap((c) => cruzada(c, d.polizas)), si = o.filter((x) => x.ok).length;
+      return { t: `${si ? `Hay ${nDe(si, 'oportunidad', 'oportunidades')} de venta con clientes que ya dieron permiso.` : 'Hoy no hay ofertas con permiso registrado.'}${o.length - si ? ` En ${o.length - si} más falta el permiso.` : ''}` };
+    },
+    prospectos: () => {
+      const l = deHoy(['prospecto', 'turno']), n = (p) => l.filter((x) => x.paso === p).length;
+      const partes = [n('correo') && nDe(n('correo'), 'primer correo', 'primeros correos'), n('recordatorio') && nDe(n('recordatorio'), 'recordatorio'), n('llamada') && nDe(n('llamada'), 'llamada')].filter(Boolean);
+      return { t: `${partes.length ? `Para hoy: ${unidos(partes)}.` : 'Hoy no toca contactar a nadie.'}${sinPermiso(d) ? ` ${sinPermiso(d)} sin permiso: no se les envía nada.` : ''}`, ...mensajes };
+    },
+    cotizar: () => { const n = d.prospectos.filter((p) => p.etapa === 'cotizado' && permiso(p, 'venta').ok).length; return { t: n ? `${nDe(n, 'prospecto cotizado espera', 'prospectos cotizados esperan')} respuesta.` : 'Cuando entregue una cotización, márquela en Prospectos y le recuerdo volver a llamar.' }; },
+    retener: () => { const l = riesgo(); return l.length ? { t: `${nDe(l.length, 'cliente')} en riesgo de irse. El primero: ${nom(l[0].cliente)}, ${l[0].puntos} de 100.`, ...abre(l[0].cliente) } : { t: 'Nadie en riesgo alto hoy.' }; },
+    copiloto: () => ({ t: 'Pregunte «¿Qué tengo para hoy?», por sus cobros, sus comisiones o un cliente por su nombre.' }),
+    documentos: () => { const n = revisarCumplimiento(d, hoy).exps.filter((x) => !x.completo).length; return { t: n ? `${nDe(n, 'expediente incompleto', 'expedientes incompletos')}. Suba la póliza y los datos se llenan solos.` : 'Todos los expedientes están completos.' }; },
+    comparar: () => { const n = d.polizas.filter((p) => p.alza >= 10).length; return { t: n ? `${nDe(n, 'renovación sube', 'renovaciones suben')} 10 % o más: compárelas antes de avisar.` : 'Úselo cuando una renovación suba de precio.' }; },
+    nota: () => ({ t: 'Cuente la llamada y le recuerdo el pendiente en la fecha que diga.' }),
+    comisiones: () => {
+      if (!ctx.ver.comisiones) return null;
+      const r = conciliarTodo(d), n = ctx.reclamos.filter((x) => x.estado !== 'pagado').length;
+      return { t: `${r.porReclamar ? `En noviembre le pagaron ${colones(r.porReclamar)} de menos.` : 'Noviembre cuadra.'}${n ? ` ${nDe(n, 'reclamo')} esperando respuesta.` : ''} En los próximos 12 meses se esperan ${colones(porMes(d.polizas, hoy).reduce((s, x) => s + x.comision, 0))} de comisión.` };
+    },
+    reporte: () => { const m = porMes(d.polizas, hoy)[0]; return { t: `Este mes se esperan ${colones(m.prima)} en primas${ctx.ver.comisiones ? ` y ${colones(m.comision)} de comisión para usted` : ''}.` }; },
+    cumplimiento: () => { const l = revisarCumplimiento(d, hoy).avisos.filter((a) => a.nivel === 'rojo'); return l.length ? { t: `${nDe(l.length, 'pendiente en rojo', 'pendientes en rojo')}. Primero: ${l[0].t}.` } : { t: 'Nada en rojo. Reviso licencia, formación, acreditaciones y expedientes cada vez que entra.' }; },
+    aseguradoras: () => { const l = deHoy(['aseguradora']); return l.length ? { t: `Hay asuntos pendientes con ${unidos(l.map((x) => x.clave))} y el correo está listo.`, ...mensajes } : { t: 'Hoy no hay nada que escribirle a su aseguradora.' }; },
+  };
+  const n = notas[tab]?.();
+  return n ? { ...n, t: n.t.replace(/\.\./g, '.') } : null;
+}
+function notaCliente(c, d, hoy, ctx) {
+  const T = tablero(d, hoy), pol = (id) => d.polizas.find((p) => p.id === id), frases = [];
+  const av = T.avisos.filter((a) => a.cliente === c.id && a.nivel !== 'verde'), tr = T.tramites.filter((t) => t.cliente === c.id && !t.listo);
+  if (av.length) frases.push(`${av.slice(0, 2).map((a) => `${a.tipo === 'cobro' ? 'Cuota' : 'Renovación'} de ${pol(a.poliza).ramo.toLowerCase()}: ${a.texto.toLowerCase().replace(': ', ', ')}`).join('. ')}${av.length > 2 ? `, y ${av.length - 2} más` : ''}.`);
+  if (tr.length) frases.push(`${tr[0].n}: ${tr[0].texto.toLowerCase()}.`);
+  const s = porEscribir(d, hoy, ctx).find((x) => x.tipo === 'cliente' && x.clave === c.id);
+  if (s) frases.push(s.vence > hoy ? `Si no responde, le aviso el ${dicho(s.vence)}.` : s.paso === 'correo' ? 'El mensaje está listo.' : s.paso === 'recordatorio' ? 'Hoy toca el recordatorio.' : 'Hoy toca llamar.');
+  const falta = [!c.correo && 'el correo', !c.tel && 'el teléfono', !c.ced && 'la cédula'].filter(Boolean);
+  if (falta.length) frases.push(`Falta ${unidos(falta)}.`);
+  if (!c.permiso) frases.push('Sin permiso para ofrecerle otros seguros.');
+  return frases.length ? frases.join(' ') : 'Está al día: nada que avisarle hoy.';
+}
+
 // Datos ficticios. Cada registro lleva su tenant: 'ana' (varias aseguradoras), 'bernal' (una sola) o 'valle' (despacho con equipo).
 const HOY = '2026-12-22';
 const cl = (tenant, id, n, permiso, contacto, tardios, desde, x = {}) => ({ tenant, id, n, permiso, contacto, tardios, desde, ...x });
@@ -1009,8 +1234,9 @@ const DATOS = {
     { tenant: B, id: 'p10', n: 'Sofía Ficticia Brizuela', origen: 'referido', ramo: 'Hogar', permiso: '2026-12-15', ultimo: '2026-12-17', respondio: 1, etapa: 'contactado', valor: 190000 },
     { tenant: A, id: 'p1', n: 'Karla Ficticia Núñez', origen: 'referido', ramo: 'Gastos médicos', permiso: '2026-12-16', ultimo: '2026-12-18', respondio: 1, etapa: 'cotizado', valor: 1150000, prox: '2026-12-22' },
     { tenant: A, id: 'p2', n: 'Ópticas Ficticias Visión S.A.', origen: 'web', ramo: 'Incendio comercial', permiso: '2026-12-11', ultimo: '2026-12-11', respondio: 1, etapa: 'contactado', valor: 760000, prox: '2026-12-23' },
-    { tenant: A, id: 'p3', n: 'Esteban Ficticio Mata', origen: 'redes', ramo: 'Autos', permiso: '2026-12-20', ultimo: '2026-12-20', respondio: 0, etapa: 'nuevo', valor: 420000 },
-    { tenant: A, id: 'p4', n: 'Lucía Ficticia Chaves', origen: 'feria', ramo: 'Hogar', permiso: '2026-10-04', ultimo: '2026-10-08', respondio: 0, etapa: 'contactado', valor: 160000 },
+    { tenant: A, id: 'p3', n: 'Esteban Ficticio Mata', origen: 'redes', ramo: 'Autos', permiso: '2026-12-20', ultimo: '2026-12-20', respondio: 0, etapa: 'nuevo', valor: 420000, sec: { correo: '2026-12-20' } },
+    { tenant: A, id: 'p4', n: 'Lucía Ficticia Chaves', origen: 'feria', ramo: 'Hogar', permiso: '2026-10-04', ultimo: '2026-12-20', respondio: 0, etapa: 'contactado', valor: 160000, sec: { correo: '2026-12-18', recordatorio: '2026-12-20' } },
+    { tenant: A, id: 'p11', n: 'Rodrigo Ficticio Solís', origen: 'referido', ramo: 'Hogar', permiso: '2026-12-21', ultimo: '2026-12-21', respondio: 0, etapa: 'nuevo', valor: 230000 },
     { tenant: A, id: 'p5', n: 'Contacto 118 de la base 2019', origen: 'base', ramo: 'Vida', permiso: null, ultimo: '2019-08-01', respondio: 0, etapa: 'nuevo', valor: 350000 },
     { tenant: A, id: 'p6', n: 'Contacto 204 de la base 2019', origen: 'base', ramo: 'Autos', permiso: null, ultimo: '2019-08-01', respondio: 0, etapa: 'nuevo', valor: 400000 },
     { tenant: V, id: 'p7', n: 'Residencial Ficticio Los Pinos', origen: 'referido', ramo: 'Incendio comercial', permiso: '2026-12-02', ultimo: '2026-12-17', respondio: 1, etapa: 'cotizado', valor: 2900000 },
@@ -1052,6 +1278,7 @@ const DATOS = {
   ],
 };
 // Contacto e identificación ficticios: números 8000, correos .test y cédulas 9999.
+DATOS.prospectos = DATOS.prospectos.map((p, i) => ({ tel: `8000-03${10 + i}`, correo: `interesado${i + 1}@ejemplo.test`, ...p }));
 DATOS.clientes = DATOS.clientes.map((c, i) => ({ ...c, ced: c.empresa ? `3-101-9990${String(i + 10)}` : `1-9999-10${String(i + 10)}`, tel: `8000-01${String(i + 10)}`, correo: `cliente${i + 1}@ejemplo.test`, ...(c.empresa ? { persona: ['Laura Ficticia Mena', 'Iván Ficticio Cano', 'Nora Ficticia Gil'][i % 3] } : {}) }));
 // Pólizas colectivas y listas de lo que cubre cada póliza. Dos personas están pendientes de avisar a la aseguradora.
 DATOS.polizas.push(po(A, 'VC-3190', 'a6', 'Vida', T, 890000, 'semestral', '2027-04-01', '2027-10-01', 15, { detalle: 'Colectiva para choferes y bodega' }), po(V, 'GC-8090', 'v6', 'Gastos médicos', T, 5400000, 'trimestral', '2027-02-10', '2027-11-10', 9, { detalle: 'Colectiva para personal de planta' }));
@@ -1144,14 +1371,7 @@ Usted eligió cancelar ciento trece mil colones cada trimestre, y el primer pago
 
 Quedamos a sus órdenes.`;
 
-const NOM = ['Ana Ficticia Solano', 'Cartera WHW', 'Cecilia Ficticia Vega', 'Danilo Ficticio Ruiz', 'Emilia Ficticia Coto', 'Fabián Ficticio Lara', 'Gloria Ficticia Paz', 'Hernán Ficticio Gil', 'Irene Ficticia Bolaños', 'Javier Ficticio Peña', 'Kattia Ficticia Luna', 'Leonardo Ficticio Ríos', 'Mónica Ficticia Durán', 'Nelson Ficticio Prado', 'Olga Ficticia Sáenz', 'Pablo Ficticio Monge', 'Raquel Ficticia Abarca', 'Saúl Ficticio Trejos', 'Tatiana Ficticia Leiva', 'Ulises Ficticio Barrantes', 'Valeria Ficticia Jara', 'Wálter Ficticio Nava', 'Ximena Ficticia Oses', 'Yolanda Ficticia Picado', 'Agencia Ficticia del Valle', 'Agencia Ficticia Norte Azul', 'Seguros Ficticios Alajuela', 'Zeidy Ficticia Garro', 'Alonso Ficticio Cerdas', 'Berta Ficticia Fallas', 'Carlos Ficticio Umaña', 'Damaris Ficticia Ulate', 'Ernesto Ficticio Salazar', 'Flora Ficticia Segura', 'Gerardo Ficticio Tencio', 'Heidy Ficticia Vindas', 'Ignacio Ficticio Zamora', 'Seguros Ficticios Cartago', 'Laura Ficticia Porras', 'Manuel Ficticio Quesada'];
-const PQ = 'profesional esencial ia profesional esencial profesional ia esencial profesional ia esencial profesional profesional esencial ia profesional esencial ia profesional esencial profesional ia esencial profesional despacho despacho despacho ia esencial profesional ia profesional esencial ia profesional ia profesional despacho ia profesional'.split(' ');
-const PL = { 0: ['retencion'], 1: ['whatsapp'], 3: ['captacion'], 5: ['documentos'], 6: ['soporte'], 11: ['copiloto'], 13: ['reportes'], 15: ['retencion', 'captacion'], 19: ['whatsapp'], 23: ['retencion'], 25: ['soporte'] };
-const USO = [0, 1, 0, 3, 24, 1, 0, 2, 5, 1, 33, 0, 2, 9, 1, 0, 4, 1, 2, 12, 0, 1, 3, 1, 0, 1, 2, 0, 16, 1, 0, 2, 1, 0, 11, 1, 3, 0, 2, 1], CARTERA = [14, 88, 210, 132, 41, 95, 260, 60, 118, 190, 12, 143, 99, 57, 320, 77, 146, 205, 84, 39, 156, 230, 72, 110, 8, 640, 510, 175, 28, 91, 240, 105, 139, 190, 66, 310, 82, 480, 215, 120];
-const DEBE = { 10: 19, 19: 6 };
-
 const AGENTES = [];
-const AGENTES_DE_PRUEBA = NOM.map((n, i) => ({ id: 'ag' + (i + 1), n, paquete: PQ[i], pluses: PL[i] || [], uso: USO[i], clientes: CARTERA[i], diaCobro: ((i * 7) % 28) + 1, licencia: i !== 28 && i !== 22, atraso: DEBE[i] || 0, aseg: i === 0 || i >= 24 && i <= 26 ? [U, D, T] : i === 1 ? [Q] : i % 5 === 2 ? [U, T] : i % 5 === 4 ? [D, T] : [[U, Q, D][i % 3]] }));
 
 const SEM = { verde: 'var(--s-verde)', amarillo: 'var(--s-amarillo)', naranja: 'var(--s-naranja)', rojo: 'var(--s-rojo)' };
 const NOMBRE_NIV = { rojo: 'Rojo', naranja: 'Naranja', amarillo: 'Amarillo', verde: 'Verde' };
@@ -1269,6 +1489,7 @@ const sinIA = (que) => `<p class="nota">${que} necesita la IA, que solo funciona
 const ico = (p) => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICO = {
   vender: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+  asistente: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2H4.500z"/><path d="M10 20.500a2 2 0 0 0 4 0"/>',
   hoy: '<path d="M3 11.500 12 4l9 7.500"/><path d="M5.500 9.500V20h13V9.500"/>', clientes: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500M16 5.200a3.500 3.500 0 0 1 0 5.900M18.500 14.900c1.700.8 2.700 2.500 3 5.100"/>', importar: '<path d="M12 4v11M7.500 10.500 12 15l4.500-4.500"/><path d="M4 16v4h16v-4"/>',
   cobros: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.200 2"/>', vencimientos: '<rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>', avisos: '<path d="M4 5.500h16v11H9.500L5 20v-3.500H4z"/>', tramites: '<path d="M12 3 4.500 6v6c0 4.300 3 7.500 7.500 9 4.500-1.500 7.500-4.700 7.500-9V6z"/><path d="M12 8.500v4M12 15.800v.1"/>',
   cotizar: '<path d="M5 20V10M12 20V4M19 20v-7"/>', prospectos: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>', retener: '<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10Z"/>', copiloto: '<path d="M12 3.500 13.900 9l5.600 1.900-5.600 1.900L12 18.500l-1.900-5.700-5.600-1.900L10.100 9z"/><path d="M19 16.500v4M17 18.500h4"/>',
@@ -1277,7 +1498,7 @@ const ICO = {
   mas: '<path d="M4 7h16M4 12h16M4 17h16"/>', paquetes: '<path d="m12 3.500 8 4.200v8.600l-8 4.200-8-4.200V7.700z"/><path d="m4 7.700 8 4.300 8-4.300M12 12v8.500"/>', agentes: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.7-4 3.600-6 7.500-6s6.800 2 7.500 6"/>', ingresos: '<path d="M4 20h16"/><path d="m4.500 15 5-5 3.500 3.500 6.500-7"/>',
 };
 ICO.pendientes = ICO.cumplimiento;
-const GRUPOS = [['', ['hoy']], ['Cartera', ['clientes', 'cobros', 'vencimientos', 'avisos', 'tramites', 'importar']], ['Vender', ['vender', 'prospectos', 'cotizar', 'retener']], ['Inteligencia', ['copiloto', 'documentos', 'comparar', 'nota']], ['Dinero', ['comisiones', 'reporte']], ['Respaldo', ['cumplimiento', 'aseguradoras', 'equipo']]];
+const GRUPOS = [['', ['hoy']], ['Asistente', ['asistente']], ['Cartera', ['clientes', 'cobros', 'vencimientos', 'avisos', 'tramites', 'importar']], ['Vender', ['vender', 'prospectos', 'cotizar', 'retener']], ['Inteligencia', ['copiloto', 'documentos', 'comparar', 'nota']], ['Dinero', ['comisiones', 'reporte']], ['Respaldo', ['cumplimiento', 'aseguradoras', 'equipo']]];
 const SUBT = document.getElementById('subt');
 let RUTA = '';
 function menu() {
@@ -1285,12 +1506,13 @@ function menu() {
   const act = (x) => (x ? 'aria-current="page"' : ''), lazo = (id, n) => `<a href="#${id}" ${act(tab === id)}>${ico(ICO[id])}${n}</a>`;
   const de = GRUPOS.find(([, l]) => l.includes(tab)), g = !adm && de?.[0];
   $('menu').innerHTML = adm ? [['agentes', 'Agentes'], ['paquetes', 'Paquetes'], ['ingresos', 'Ingresos'], ['pendientes', 'Pendientes']].map(([i, n]) => lazo(i, n)).join('')
-    : GRUPOS.map(([n, l]) => `<button data-acc="tab" data-id="${l[0]}" ${act(de?.[1] === l)}>${ico(ICO[l[0]])}${n || 'Hoy'}${n === 'Cartera' ? ` <span class="cuenta">${mios().clientes.length}</span>` : ''}</button>`).join('') + (CLIENTE ? '' : lazo('paquetes', 'Paquetes'));
+    : GRUPOS.map(([n, l]) => `<button data-acc="tab" data-id="${l[0]}" ${act(de?.[1] === l)}>${ico(ICO[l[0]])}${n || 'Hoy'}${n === 'Cartera' ? ` <span class="cuenta">${mios().clientes.length}</span>` : n === 'Asistente' ? cuentaAsis() : ''}</button>`).join('') + (CLIENTE ? '' : lazo('paquetes', 'Paquetes'));
   RUTA = adm ? 'Administrador' : tab === 'paquetes' ? 'Cuenta' : g || '';
-  if (RUTA) RUTA += ' / ' + (tab === 'paquetes' ? 'Paquetes' : adm ? { agentes: 'Agentes', ingresos: 'Ingresos', pendientes: 'Pendientes' }[tab] : TABS.find((x) => x.id === tab).n);
+  const nomTab = tab === 'paquetes' ? 'Paquetes' : adm ? { agentes: 'Agentes', ingresos: 'Ingresos', pendientes: 'Pendientes' }[tab] : TABS.find((x) => x.id === tab).n;
+  if (RUTA === nomTab) RUTA = ''; else if (RUTA) RUTA += ' / ' + nomTab;
   // Dentro de una ficha las pestañas son del cliente abierto, no de toda la cartera.
   const ficha_ = !adm && h.startsWith('c-');
-  SUBT.hidden = !g;
+  SUBT.hidden = !g || (!ficha_ && de[1].length < 2);
   SUBT.innerHTML = ficha_ ? TABF.map(([id, n]) => `<button id="t-f-${id}" data-acc="fichatab" data-id="${id}" ${act(id === tabFicha(h.slice(2)))}>${n}</button>`).join('') : g ? de[1].map((id) => { const t = TABS.find((x) => x.id === id); return `<button id="t-${id}" data-acc="tab" data-id="${id}" ${act(id === tab)}>${t.n}${puede(t.f) ? '' : `<span class="cand">${DESDE(t.f).n}</span>`}</button>`; }).join('') : '';
   lista(!adm && h.startsWith('c-'), h);
 }
@@ -1392,7 +1614,14 @@ function importarCartera(cont, d) {
 // ── Prospectos: su lista se carga una sola vez, en la puesta en marcha; después se agregan uno por uno ──
 let hojaP = null; // { nombre, filas }
 const conocidos = (d) => [...d.clientes, ...d.bajas, ...d.prospectos];
-const leerPros = (d) => importarProspectos(hojaP.filas, { existentes: conocidos(d), hoy: HOY });
+const vetosDe = () => st.vetados[yo()] || {};
+// Al pedir que no le contacten o que borren sus datos queda la huella; un permiso nuevo la quita.
+function vetar(id, si = true) {
+  const p = conocidos(mios()).find((x) => x.id === id); if (!p) return;
+  const v = { ...vetosDe() }; for (const h of huellas(p)) { if (si) v[h] = HOY; else delete v[h]; }
+  st.vetados = { ...st.vetados, [yo()]: v };
+}
+const leerPros = (d) => importarProspectos(hojaP.filas, { existentes: conocidos(d), hoy: HOY, vetos: vetosDe() });
 function guardaPros(listos, mas = {}) {
   const t = yo(), base = Date.now();
   st.misPros = [...st.misPros, ...listos.map((x, i) => ({ tenant: t, id: `ps${base}-${i}`, n: x.n, tel: x.tel, correo: x.correo, origen: x.origen, ramo: x.ramo, permiso: x.permiso, nota: x.nota, valor: x.valor, prox: x.prox || '', ultimo: null, respondio: 0, etapa: 'nuevo', ...mas }))];
@@ -1406,7 +1635,7 @@ function cargaPros(d) {
   if (!hojaP) return tit;
   const r = leerPros(d), con = r.listos.filter((x) => x.permiso).length;
   if (r.faltan.length) return tit + caja(`Falta la columna del nombre en ${esc(hojaP.nombre)}`, 'Ponga un título «Nombre» en la primera fila y súbala de nuevo.');
-  return tit + caja(`${pl(r.listos.length, 'prospecto listo', 'prospectos listos')}`, `${esc(hojaP.nombre)}. ${con} con permiso y ${r.listos.length - con} sin permiso: a estos no se les ofrece nada hasta que lo den por escrito.${r.repetidos.length ? ` ${pl(r.repetidos.length, 'repetido que ya tiene', 'repetidos que ya tiene')}, no se guardan.` : ''}${r.errores.length ? ` ${pl(r.errores.length, 'fila sin nombre', 'filas sin nombre')}.` : ''}`,
+  return tit + caja(`${pl(r.listos.length, 'prospecto listo', 'prospectos listos')}`, `${esc(hojaP.nombre)}. ${con} con permiso y ${r.listos.length - con} sin permiso: a estos no se les ofrece nada hasta que lo den por escrito.${r.repetidos.length ? ` ${pl(r.repetidos.length, 'repetido que ya tiene', 'repetidos que ya tiene')}, no se guardan.` : ''}${r.errores.length ? ` ${pl(r.errores.length, 'fila sin nombre', 'filas sin nombre')}.` : ''}${r.vetados.length ? ` ${r.vetados.length} en su lista de «no contactar»: no se ${r.vetados.length === 1 ? 'guarda' : 'guardan'}.` : ''}`,
     r.listos.length ? `<table class="stack"><thead><tr><th>Nombre</th><th>Contacto</th><th>Seguro de interés</th><th>Permiso</th></tr></thead><tbody>${r.listos.slice(0, 8).map((x) => `<tr><td><b>${esc(x.n)}</b></td><td>${[x.tel, x.correo].filter(Boolean).map(esc).join('<br>') || '—'}</td><td>${esc(x.ramo || '—')}</td><td>${x.permiso ? fecha(x.permiso) : 'No'}</td></tr>`).join('')}</tbody></table>${r.listos.length > 8 ? `<p class="nota">Y ${r.listos.length - 8} más.</p>` : ''}<div class="bt">${boton('guardapros', '', `Guardar ${pl(r.listos.length, 'prospecto')}`, '')}${boton('sueltapros', '', 'Cancelar')}</div>` : '');
 }
 // Agregar uno solo: usa las mismas reglas que la carga.
@@ -1516,7 +1745,7 @@ const hojaEjemplo = () => HOJA_EJEMPLO.map((f) => (CLIENTE && /^Aseguradora (Uno
 // ── Recorrido ──
 let paso = -1, antesDe = null;
 const PASOS = [
-  ['hoy', 'Lo primero que ve', 'Cuánto le deben, qué se vence y a quién llamar. Sin abrir un solo Excel.'], ['importar', 'Empezar toma minutos', 'Sube su Excel como esté. Reconoce las columnas y le dice, fila por fila, qué corregir.', () => { hoja = { nombre: 'Hoja de ejemplo', filas: hojaEjemplo() }; }], ['clientes', 'Personas y empresas', 'Una persona con su carro o una empresa con su flotilla y su póliza colectiva. Busca por nombre, cédula o placa.'], ['comisiones', 'El defensor de comisiones', 'Compara lo que debía entrar con lo que pagó cada aseguradora, escribe el reclamo y lo sigue hasta que paguen.'],
+  ['hoy', 'Lo primero que ve', 'Cuánto le deben, qué se vence y a quién llamar. Sin abrir un solo Excel.'], ['asistente', 'Su asistente', 'Cada día le dice lo urgente, le deja escritos los correos y los WhatsApp, y le recuerda a quién llamar.'], ['importar', 'Empezar toma minutos', 'Sube su Excel como esté. Reconoce las columnas y le dice, fila por fila, qué corregir.', () => { hoja = { nombre: 'Hoja de ejemplo', filas: hojaEjemplo() }; }], ['clientes', 'Personas y empresas', 'Una persona con su carro o una empresa con su flotilla y su póliza colectiva. Busca por nombre, cédula o placa.'], ['comisiones', 'El defensor de comisiones', 'Compara lo que debía entrar con lo que pagó cada aseguradora, escribe el reclamo y lo sigue hasta que paguen.'],
   ['comparar', 'La renovación, explicada', 'Pone las dos pólizas lado a lado y le dice qué sube, qué pierde el cliente y cómo contárselo.'], ['avisos', 'Avisos que salen solos', 'Usted elige las reglas. Aquí el envío es simulado; en la versión real va por WhatsApp Business.'], ['cumplimiento', 'Listo para la SUGESE', 'Vigila licencia, expedientes, permisos y primas recibidas. La IA revisa si a un documento le falta la firma.'],
   ['tramites', 'Un siniestro sin perder el plazo', 'Cuenta los días de ley, arma la lista de documentos y escribe el aviso.', () => { st.caso = 't1'; }], ['copiloto', 'Pregúntele a su cartera', 'Contesta con sus datos y redacta mensajes. Los nombres de los clientes viajan como códigos.'], ['paquetes', 'Cuatro paquetes', 'Desde USD 35 al mes, 10 % menos con contrato anual. Aquí arma la propuesta para cada agente.'],
 ].filter((p) => !CLIENTE || p[0] !== 'paquetes');
@@ -1530,9 +1759,10 @@ const ACC2 = {
   subepros: () => { elegir('.xlsx,.xls,.csv,.txt,.dbf', async (f) => { const r = await leerArchivo(f); if (!r.filas?.length) throw nota_('Ese archivo no trae filas'); hojaP = { nombre: r.nombre, filas: r.filas }; ir(true); aviso('Archivo leído: revise antes de guardar'); }); return false; },
   prosejemplo: () => { hojaP = { nombre: 'Lista de ejemplo', filas: HOJA_PROSPECTOS }; }, sueltapros: () => { hojaP = null; },
   guardapros: () => { const r = leerPros(mios()); if (!r.listos.length) return false; guardaPros(r.listos, { carga: 1 }); st.carga = { ...st.carga, [yo()]: { fecha: HOY, n: r.listos.length } }; hojaP = null; anota(`cargó ${pl(r.listos.length, 'prospecto')}`); aviso('Prospectos guardados'); },
-  quitacarga: () => { const t = yo(); for (const x of st.misPros) if (x.tenant === t && x.carga) { st.segui = quitar(st.segui, x.id); st.etapa = quitar(st.etapa, x.id); st.contacto = quitar(st.contacto, x.id); st.permisos = quitar(st.permisos, x.id); } st.misPros = st.misPros.filter((x) => !(x.tenant === t && x.carga)); st.carga = quitar(st.carga, t); st.chat = st.chat.filter((x) => !x.r.startsWith(t)); anota('deshizo la carga de prospectos'); aviso('Carga deshecha'); },
+  quitacarga: () => { const t = yo(), nombres = st.misPros.filter((x) => x.tenant === t && x.carga && !st.ganados[x.id]).map((x) => x.n).sort((a, b) => b.length - a.length); st.bitacora = st.bitacora.map((x) => ({ ...x, t: nombres.reduce((s, n) => s.split(n).join('(datos borrados)'), x.t) })); for (const x of st.misPros) if (x.tenant === t && x.carga) { st.segui = quitar(st.segui, x.id); st.etapa = quitar(st.etapa, x.id); st.contacto = quitar(st.contacto, x.id); st.permisos = quitar(st.permisos, x.id); st.sec = quitar(st.sec, x.id); st.secLog = st.secLog.filter((y) => y.k !== x.id); } st.misPros = st.misPros.filter((x) => !(x.tenant === t && x.carga)); st.carga = quitar(st.carga, t); st.chat = st.chat.filter((x) => !x.r.startsWith(t)); anota('deshizo la carga de prospectos'); aviso('Carga deshecha'); },
   unprospecto: () => {
-    const d = mios(), r = importarProspectos([['Nombre', 'Teléfono', 'Correo', 'Origen', 'Seguro', 'Fecha del permiso', 'Nota'], ['pn', 'ptel', 'pcor', 'por', 'pramo', 'pper', 'pnota'].map((k) => campo(k, k === 'por' ? 'referido' : ''))], { existentes: conocidos(d), hoy: HOY });
+    const d = mios(), r = importarProspectos([['Nombre', 'Teléfono', 'Correo', 'Origen', 'Seguro', 'Fecha del permiso', 'Nota'], ['pn', 'ptel', 'pcor', 'por', 'pramo', 'pper', 'pnota'].map((k) => campo(k, k === 'por' ? 'referido' : ''))], { existentes: conocidos(d), hoy: HOY, vetos: vetosDe() });
+    if (r.vetados.length) { aviso('Pidió que no le contacten: solo se agrega con un permiso escrito posterior'); return false; }
     if (r.errores.length || r.repetidos.length || !r.listos.length) { aviso(r.repetidos.length ? 'Ya tiene a esa persona' : 'Escriba el nombre'); return false; }
     guardaPros(r.listos); for (const k of ['pn', 'ptel', 'pcor', 'por', 'pramo', 'pper', 'pnota']) st.campos[k] = ''; anota(`agregó al prospecto ${r.listos[0].n}`); aviso('Prospecto agregado'); },
   vence: (m) => { ACC.tab('vencimientos'); st.campos.vmes = m; },
@@ -1576,7 +1806,7 @@ for (const [t, x] of Object.entries(CLIENTE?.accesos || {})) {
 }
 
 // ───────── Estado ─────────
-const INICIO = () => ({ rol: 'agente', quien: 'ana', representa: {}, asegs: {}, acredita: {}, exp: {}, primas: [], tramites: [], bitacora: [], tab: {}, paquete: { ana: ACCESOS.ana.paquete, bernal: ACCESOS.bernal.paquete, valle: 'despacho' }, plus: { ana: [], bernal: [], valle: [] }, hechos: {}, permisos: {}, contacto: {}, etapa: {}, clientes: [], polizas: [], campos: {}, chat: [], usosIA: {}, guiones: {}, leida: null, corrige: {}, usuario: 0, arma: { paquete: 'profesional', plus: [], usuarios: 0 }, mezcla: null, reclamos: DATOS.reclamos.map((x) => ({ ...x })), reglas: {}, enviados: {}, envios: [], casos: {}, caso: '', notas: [], nota: null, revision: {}, comparada: null, lecliq: null, cambios: {}, cambiosCli: {}, ganados: {}, form: null, ed: null, ftab: null, kyc: {}, bajas: {}, baja: '', misPros: [], carga: {}, fuera: {}, borrados: {}, borra: '', segui: {} });
+const INICIO = () => ({ rol: 'agente', quien: 'ana', representa: {}, asegs: {}, acredita: {}, exp: {}, primas: [], tramites: [], bitacora: [], tab: {}, paquete: { ana: ACCESOS.ana.paquete, bernal: ACCESOS.bernal.paquete, valle: 'despacho' }, plus: { ana: [], bernal: [], valle: [] }, hechos: {}, permisos: {}, contacto: {}, etapa: {}, clientes: [], polizas: [], campos: {}, chat: [], usosIA: {}, guiones: {}, leida: null, corrige: {}, usuario: 0, arma: { paquete: 'profesional', plus: [], usuarios: 0 }, mezcla: null, reclamos: DATOS.reclamos.map((x) => ({ ...x })), reglas: {}, enviados: {}, envios: [], casos: {}, caso: '', notas: [], nota: null, revision: {}, comparada: null, lecliq: null, cambios: {}, cambiosCli: {}, ganados: {}, form: null, ed: null, ftab: null, kyc: {}, bajas: {}, baja: '', misPros: [], carga: {}, fuera: {}, borrados: {}, borra: '', segui: {}, sec: {}, segCli: {}, segAseg: {}, secLog: [], cad: { ...CADENCIA }, mailAseg: {}, vetados: {} });
 let st = INICIO();
 const CLAVE = CLIENTE?.clave || 'cartera-seguros-2', vista = document.getElementById('vista'), $ = (id) => document.getElementById(id);
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(st)); } catch {} };
@@ -1600,7 +1830,7 @@ function mios() {
   const B = st.bajas; d.bajas = d.clientes.filter((c) => B[c.id] && HOY <= conservarHasta(B[c.id].fecha)).map((c) => ({ ...c, baja: B[c.id] }));
   d.clientes = d.clientes.filter((c) => !B[c.id]); d.polizas = d.polizas.filter((p) => !B[p.cliente]); d.tramites = d.tramites.filter((t) => !B[t.cliente]);
   d.tramites = d.tramites.map((t) => ({ ...t, listo: !!st.hechos['tramite-' + t.id] }));
-  d.prospectos = d.prospectos.map((p) => ({ ...p, prox: st.segui[p.id] ? st.segui[p.id].prox : p.prox || '', log: st.segui[p.id]?.log || [], respondio: st.segui[p.id]?.respondio ? 1 : p.respondio, etapa: st.etapa[p.id] || p.etapa, permiso: st.permisos[p.id] ?? p.permiso, ultimo: st.contacto[p.id] || p.ultimo }));
+  d.prospectos = d.prospectos.map((p) => ({ ...p, prox: st.segui[p.id] ? st.segui[p.id].prox : p.prox || '', log: st.segui[p.id]?.log || [], respondio: st.segui[p.id]?.respondio ? 1 : p.respondio, etapa: st.etapa[p.id] || p.etapa, permiso: st.permisos[p.id] ?? p.permiso, ultimo: st.contacto[p.id] || p.ultimo, sec: st.sec[p.id] || p.sec }));
   d.representa = { ...d.representa, ...st.representa[yo()] };
   d.bajas = d.bajas.filter((c) => !st.borrados[c.id]); d.prospectos = d.prospectos.filter((p) => !st.borrados[p.id]);
   d.liquidacion = Object.fromEntries(aseguradorasDe(d).map((a) => [a, campo(`liq-${yo()}-${a}`, d.liquidacion[a] || '')]));
@@ -1616,7 +1846,7 @@ const vacio = (t) => `<p class="libre">${esc(t)}</p>`;
 
 // ───────── Pestañas del agente ─────────
 const TABS = [
-  { id: 'hoy', n: 'Hoy', f: 'renovaciones' }, { id: 'clientes', n: 'Clientes', f: 'cartera' }, { id: 'importar', n: 'Importar', f: 'importar' }, { id: 'cobros', n: 'Cobros y renovaciones', f: 'renovaciones' }, { id: 'vencimientos', n: 'Vencimientos', f: 'renovaciones' }, { id: 'avisos', n: 'Avisos por WhatsApp', f: 'whatsapp' }, { id: 'tramites', n: 'Siniestros y trámites', f: 'tramites' },
+  { id: 'hoy', n: 'Hoy', f: 'renovaciones' }, { id: 'asistente', n: 'Asistente', f: 'cartera' }, { id: 'clientes', n: 'Clientes', f: 'cartera' }, { id: 'importar', n: 'Importar', f: 'importar' }, { id: 'cobros', n: 'Cobros y renovaciones', f: 'renovaciones' }, { id: 'vencimientos', n: 'Vencimientos', f: 'renovaciones' }, { id: 'avisos', n: 'Avisos por WhatsApp', f: 'whatsapp' }, { id: 'tramites', n: 'Siniestros y trámites', f: 'tramites' },
   { id: 'vender', n: 'Cómo vender', f: 'cartera' }, { id: 'prospectos', n: 'Prospectos', f: 'prospectos' }, { id: 'cotizar', n: 'Cotizar', f: 'cotizaciones' }, { id: 'retener', n: 'Cuidar clientes', f: 'fuga' }, { id: 'copiloto', n: 'Copiloto', f: 'copiloto' }, { id: 'documentos', n: 'Leer pólizas', f: 'documentos' }, { id: 'comparar', n: 'Comparar renovación', f: 'documentos' }, { id: 'nota', n: 'Nota de voz', f: 'copiloto' },
   { id: 'comisiones', n: 'Comisiones', f: 'comisiones' }, { id: 'reporte', n: 'Reporte', f: 'reportes' }, { id: 'cumplimiento', n: 'Cumplimiento', f: 'cumplimiento' }, { id: 'aseguradoras', n: 'Aseguradoras', f: 'cartera' }, { id: 'equipo', n: 'Equipo', f: 'equipo' },
 ];
@@ -1633,15 +1863,15 @@ const bloqueo = (t, f, que) => { const c = candado(f); return `<div class="bloqu
 
 let anterior = '';
 // Una línea que dice para qué sirve cada pantalla de Vender.
-const AYUDA = { vender: 'Tres pasos: a quién llamar, qué ofrecerle y cómo no perder a los que ya tiene.', prospectos: 'Personas que todavía no le compran. Llámelas en este orden.', cotizar: 'Para presentarle al cliente hasta tres planes, uno al lado del otro.', retener: 'Sus clientes de hoy: quién se puede ir y qué más le puede ofrecer.' };
+const AYUDA = { asistente: 'Lo que pasa en su cartera y lo que hay que escribir o llamar hoy.', vender: 'Tres pasos: a quién llamar, qué ofrecerle y cómo no perder a los que ya tiene.', prospectos: 'Personas que todavía no le compran. Llámelas en este orden.', cotizar: 'Para presentarle al cliente hasta tres planes, uno al lado del otro.', retener: 'Sus clientes de hoy: quién se puede ir y qué más le puede ofrecer.' };
 function cartera() {
   const tab = st.tab[yo()] || 'hoy', p = paqueteDe(), t = TABS.find((x) => x.id === tab), d = mios(), m = miembro();
   const extra = st.plus[yo()], nom = agente().split(' ')[0];
-  vista.innerHTML = `<div class="cab"><div><h1>${tab === 'hoy' ? `Buenos días, ${esc(nom)}` : t.n}</h1><p>${tab === 'hoy' ? 'Martes 22 de diciembre. ' : AYUDA[tab] ? AYUDA[tab] + ' ' : ''}${st.rol === 'despacho' ? `Agencia Ficticia del Valle, ${m.rol}.` : tab === 'hoy' ? `Agente ${tipoAgente(d.representa)}.` : ''}${extra.length ? ` Con ${extra.map((x) => `${PLUS.find((y) => y.id === x).n} ${boton('sinplus', x, 'Quitar')}`).join(' ')}` : ''}</p></div>${['hoy', 'clientes'].includes(tab) ? `<div class="acciones">${boton('nuevapol', '', '+ Agregar póliza', '')}</div>` : ''}</div><div class="panel" id="contenido"></div>`;
+  vista.innerHTML = `<div class="cab"><div><h1>${tab === 'hoy' ? `Buenos días, ${esc(nom)}` : t.n}</h1><p>${tab === 'hoy' ? 'Martes 22 de diciembre. ' : AYUDA[tab] ? AYUDA[tab] + ' ' : ''}${st.rol === 'despacho' ? `Agencia Ficticia del Valle, ${m.rol}.` : tab === 'hoy' ? `Agente ${tipoAgente(d.representa)}.` : ''}${extra.length ? ` Con ${extra.map((x) => `${PLUS.find((y) => y.id === x).n} ${boton('sinplus', x, 'Quitar')}`).join(' ')}` : ''}</p></div>${['hoy', 'clientes'].includes(tab) ? `<div class="acciones">${boton('nuevapol', '', '+ Agregar póliza', '')}</div>` : ''}</div>${tiraAsis(avisoPantalla(tab, t, d, m))}<div class="panel" id="contenido"></div>`;
   const cont = $('contenido');
   if (!puede(t.f)) cont.innerHTML = bloqueo(t.n, t.f, QUE[tab]) + (tab === 'prospectos' ? cajaExclientes(d) : '');
   else if (m && m.rol !== 'titular' && ['aseguradoras', 'comisiones', 'reporte', 'equipo', 'importar'].includes(tab)) cont.innerHTML = `<div class="bloqueo"><h2>Solo lo ve el titular</h2><p>${esc(m.n)} entró como ${m.rol}. Importar, aseguradoras, comisiones, reporte y equipo son del titular del despacho.</p></div>`;
-  else ({ hoy, vender, clientes, cumplimiento: cumplir, aseguradoras, cobros, tramites, cotizar, comisiones, reporte, prospectos, retener, documentos, copiloto: chat, equipo, importar: importarV, vencimientos, avisos: avisosV, comparar, nota })[tab](cont, d);
+  else ({ hoy, asistente: asistenteV, vender, clientes, cumplimiento: cumplir, aseguradoras, cobros, tramites, cotizar, comisiones, reporte, prospectos, retener, documentos, copiloto: chat, equipo, importar: importarV, vencimientos, avisos: avisosV, comparar, nota })[tab](cont, d);
   const clave = st.rol + yo() + tab + st.usuario + p; if (anterior !== clave) animar(anterior.startsWith(st.rol) ? cont : vista); anterior = clave;
 }
 
@@ -1657,11 +1887,13 @@ function hoy(cont, d) {
   if (kr.length) cola.push(['cumplimiento', 'CUMPLIMIENTO', `${pl(kr.length, 'pendiente')} en rojo`, esc(kr[0].t)]);
   if (puede('comisiones') && miembro()?.rol !== 'vendedor' && miembro()?.rol !== 'asistente') { const toca = misRec().filter((x) => x.estado !== 'pagado' && ORDEN[seguimiento(x, HOY).nivel] <= 1)[0]; if (toca) cola.push(['comisiones', 'COMISIÓN', `Insistir por ${col(toca.monto)}`, `${esc(toca.aseg)} no ha contestado el reclamo de ${esc(toca.mes)}`]); }
   if (puede('fuga')) { const f = d.clientes.map((c) => fuga(c, d.polizas, HOY)).sort((a, b) => b.puntos - a.puntos)[0]; if (f?.puntos >= 40) cola.push(['retener', 'RETENCIÓN', `Llamar a ${esc(C(f.cliente).n)}`, frase(f.razones.slice(0, 2))]); }
-  if (puede('prospectos')) { const l = porAtender(d.prospectos, HOY), ya = l.filter((x) => x.turno && x.turno.d <= 0), p = l[0]; if (ya.length) cola.push(['prospectos', 'SEGUIMIENTO', `Contactar a ${pl(ya.length, 'prospecto')}`, `${ya.slice(0, 2).map((x) => esc(x.n)).join(' y ')}${ya.length > 2 ? ` y ${ya.length - 2} más` : ''}`]); else if (p) cola.push(['prospectos', 'PROSPECTO', `Seguir con ${esc(p.n)}`, frase(p.razones.slice(0, 3))]); }
+  const hoyE = porEscribir(d, HOY, ctxAsis()).filter((x) => x.vence <= HOY), nLla = hoyE.filter((x) => x.paso === 'llamada').length, nMsj = hoyE.length - nLla;
+  if (hoyE.length) cola.push(['asistente', 'SEGUIMIENTO', `${[nMsj && pl(nMsj, 'mensaje'), nLla && pl(nLla, 'llamada')].filter(Boolean).join(' y ')} para hoy`, 'Su asistente ya los tiene listos']);
+  else if (puede('prospectos')) { const p = porAtender(d.prospectos, HOY)[0]; if (p) cola.push(['prospectos', 'PROSPECTO', `Seguir con ${esc(p.n)}`, frase(p.razones.slice(0, 3))]); }
   for (const p of sinAvisar(d.polizas).slice(0, 2)) { const q = porAvisar(p); cola.push(['c-' + p.cliente, 'CAMBIOS', `Avisar cambios a ${esc(p.aseg)}`, `${esc(C(p.cliente).n)}, ${esc(p.id)}: ${[q.altas.length ? `incluir ${q.altas.length}` : '', q.bajas.length ? `excluir ${q.bajas.length}` : ''].filter(Boolean).join(' y ')}`]); }
   const sinP = d.clientes.filter((c) => !c.permiso).length; if (sinP) cola.push(['clientes', 'PERMISO', `Pedir permiso a ${pl(sinP, 'cliente')}`, 'Sin ese permiso no se les puede ofrecer otro seguro']);
   const nom = { cobro: ['Cobros', 'por cobrar'], renovacion: ['Renovaciones', 'por renovar'] };
-  const verCom = puede('comisiones') && esTitular(), CC = verCom ? conciliarTodo(d) : null, enRec = new Set(st.reclamos.filter((x) => x.tenant === yo() && x.mes === 'noviembre').map((x) => x.aseg)), porR = verCom ? CC.porAseg.filter((x) => x.porReclamar && !enRec.has(x.aseg)) : [], sumR = porR.reduce((s, x) => s + x.porReclamar, 0), pend = misPend(d), nv = puede('whatsapp') ? colaPorPersona(d, HOY, reglasDe(), st.enviados, agente()).length : 0;
+  const verCom = puede('comisiones') && esTitular(), CC = verCom ? conciliarTodo(d) : null, enRec = new Set(st.reclamos.filter((x) => x.tenant === yo() && x.mes === 'noviembre').map((x) => x.aseg)), porR = verCom ? CC.porAseg.filter((x) => x.porReclamar && !enRec.has(x.aseg)) : [], sumR = porR.reduce((s, x) => s + x.porReclamar, 0), pend = misPend(d);
   const lin = porR.flatMap((x) => x.filas.filter((f) => f.estado === 'falta' || f.estado === 'menos').map((f) => [`${esc(C(P(f.poliza).cliente).n)}`, `${esc(x.aseg)}, ${esc(f.poliza)}`, f.esperada - f.pagada])).sort((a, b) => b[2] - a[2]).slice(0, 4);
   const M = porMes(d.polizas, HOY), totC = M.reduce((s, x) => s + x.comision, 0);
   const gComision = esTitular() ? `<section class="tarj" aria-labelledby="h-c"><div class="tt"><h2 id="h-c">Comisiones por venir</h2><span class="et">Próximos 12 meses</span></div>
@@ -1679,7 +1911,7 @@ function hoy(cont, d) {
   ${gPrimas}
   ${sumR ? `<section class="principal inicio"><div><h2>Le deben en comisiones de noviembre</h2><div class="gran">${colones(sumR)}</div>${esTitular() ? `<p class="comision">Su comisión en juego: ${col(T.comisionEnJuego)}</p>` : ''}<p>${pl(porR.length, 'aseguradora')} ${porR.length === 1 ? 'pagó' : 'pagaron'} de menos. El reclamo se escribe solo.</p><div class="bt">${boton('tab', 'comisiones', 'Reclamar lo que me deben', 'claro')}</div></div>
     <ul>${lin.map(([a, b, c]) => `<li><span>${a}<small>${b}</small></span><b>${colones(c)}</b></li>`).join('')}</ul></section>` : ''}
-  <div class="cifras cuatro"><button data-acc="tab" data-id="cobros"><b>${T.nAtrasados}</b><span>cobros atrasados</span></button><button data-acc="tab" data-id="vencimientos"><b>${T.renovar30}</b><span>${T.renovar30 === 1 ? 'renovación' : 'renovaciones'} en 30 días</span></button><button data-acc="tab" data-id="cumplimiento"><b>${K.total ? Math.round(K.completos / K.total * 100) : 100} %</b><span>expedientes completos</span></button><button data-acc="tab" data-id="avisos"><b>${puede('whatsapp') ? nv : '–'}</b><span>${puede('whatsapp') ? 'personas por avisar hoy' : 'avisos, en Profesional'}</span></button></div>
+  <div class="cifras cuatro"><button data-acc="tab" data-id="cobros"><b>${T.nAtrasados}</b><span>cobros atrasados</span></button><button data-acc="tab" data-id="vencimientos"><b>${T.renovar30}</b><span>${T.renovar30 === 1 ? 'renovación' : 'renovaciones'} en 30 días</span></button><button data-acc="tab" data-id="cumplimiento"><b>${K.total ? Math.round(K.completos / K.total * 100) : 100} %</b><span>expedientes completos</span></button><button data-acc="tab" data-id="asistente"><b>${hoyE.length}</b><span>mensajes y llamadas de hoy</span></button></div>
   ${bloqueVence(d)}
   ${bloqueManana(d, T)}
   <div class="abajo" style="margin:0"><section class="tarj"><div class="tt"><h2>Haga esto primero</h2><span class="et">${pl(urg.length, 'pendiente')}</span></div>
@@ -1708,7 +1940,7 @@ function ficha(id) {
   const d = mios(), c = d.clientes.find((x) => x.id === id); if (!c) { location.hash = 'cartera'; return; }
   const T = tablero(d, HOY), ps = d.polizas.filter((p) => p.cliente === id), tab = tabFicha(id);
   const x = { d, c, T, ps, av: T.avisos.filter((a) => a.cliente === id), tr: T.tramites.filter((t) => t.cliente === id), fin: d.terminadas.filter((p) => p.cliente === id) };
-  vista.innerHTML = `<div class="cab"><div><button class="volver" data-acc="tab" data-id="clientes">← Clientes</button><h1>${esc(c.n)}</h1><p>${sem(T.nivel[id])} &nbsp; ${c.empresa ? 'Empresa, cliente' : 'Cliente'} desde ${c.desde.slice(0, 4)}. Último contacto: ${fecha(c.contacto)}.</p></div><div class="acciones">${boton('estado', id, 'Copiar resumen para el cliente', '')}${boton('llame', id, 'Anotar llamada de hoy')}</div></div><div class="panel" id="ficha-cont"></div>`;
+  vista.innerHTML = `<div class="cab"><div><button class="volver" data-acc="tab" data-id="clientes">← Clientes</button><h1>${esc(c.n)}</h1><p>${sem(T.nivel[id])} &nbsp; ${c.empresa ? 'Empresa, cliente' : 'Cliente'} desde ${c.desde.slice(0, 4)}. Último contacto: ${fecha(c.contacto)}.</p></div><div class="acciones">${boton('estado', id, 'Copiar resumen para el cliente', '')}${boton('llame', id, 'Anotar llamada de hoy')}</div></div>${tiraAsis(avisoFicha(c, d, tab))}<div class="panel" id="ficha-cont"></div>`;
   ({ resumen: fResumen, expediente: fExpediente, cobros: fCobros, vencimientos: fVencimientos, avisos: fAvisos, tramites: fTramites })[tab]($('ficha-cont'), x);
   const marca = 'c' + id + '|' + tab; if (anterior !== marca) animar(anterior.startsWith('c' + id + '|') ? $('ficha-cont') : vista); anterior = marca;
 }
@@ -1772,7 +2004,7 @@ function fAvisos(cont, { d, c, av }) {
   const l = av.filter((a) => a.nivel !== 'verde'), h = st.envios.filter((x) => x.r === yo() && x.n === c.n).slice(-8).reverse();
   const K = (a) => `${a.tipo}|${a.poliza}`, si = l.filter((a) => !st.fuera[K(a)]), P = (a) => d.polizas.find((x) => x.id === a.poliza), varios = l.length > 1;
   const elegir_ = varios ? `<div role="group" aria-label="Qué incluir en el mensaje">${l.map((a) => `<label class="llave"><input type="checkbox" role="switch" data-incluir="${esc(K(a))}" id="in-${esc(a.tipo)}-${esc(a.poliza)}" ${st.fuera[K(a)] ? '' : 'checked'}><span>${dot(a.nivel)} ${a.tipo === 'cobro' ? 'Cobro' : 'Renovación'}, ${esc(P(a).ramo.toLowerCase())} ${esc(a.poliza)} · ${col(a.monto)}</span></label>`).join('')}</div>` : '';
-  const envio = si.length ? `<div class="mensaje">${esc(mensajeUnico(si, c, d.polizas, agente()))}</div><div class="bt">${c.correo ? `<a class="btn" href="${correoAviso(si, c, d.polizas)}">Preparar correo</a>` : '<span class="chip atencion">Falta el correo del cliente</span>'}${puede('whatsapp') ? boton('unico', `${c.id}|ficha`, 'Copiar para WhatsApp') : ''}</div>` : vacio('Encienda al menos un pendiente para armar el mensaje.');
+  const envio = si.length ? `<div class="mensaje">${esc(mensajeUnico(si, c, d.polizas, agente()))}</div><div class="bt">${c.correo ? `<a class="btn" href="${correoAviso(si, c, d.polizas)}">Preparar correo</a>` : '<span class="chip atencion">Falta el correo del cliente</span>'}${puede('whatsapp') ? boton('unico', `${c.id}|ficha`, 'Copiar para WhatsApp') : ''}${porMandar(c, d, ctxAsis()) ? boton('secenvio', `cliente|${c.id}`, 'Ya lo envié') : ''}</div>` : vacio('Encienda al menos un pendiente para armar el mensaje.');
   cont.innerHTML = `<section class="caja"><h3>${varios ? 'Un solo mensaje' : 'Mensaje'} para ${esc(c.n)}</h3>${l.length ? `<p class="sub">${varios ? `Junta sus ${l.length} pendientes. Apague lo que no quiera incluir.` : 'Es un aviso de su propia póliza.'} Nada se envía solo: revise y envíe usted.</p>${elegir_}${envio}` : vacio('No hay nada que avisarle hoy.')}</section>
   ${h.length ? `<section class="caja"><h3>Historial de la simulación</h3>${h.map((x) => `<p><span class="mono">${x.h}</span> ${x.regla}</p>`).join('')}</section>` : ''}`;
   cont.querySelectorAll('[data-incluir]').forEach((x) => x.addEventListener('change', () => { st.fuera = { ...st.fuera, [x.dataset.incluir]: !x.checked }; guardar(); ir(true); $(x.id)?.focus({ preventScroll: true }); }));
@@ -1788,7 +2020,7 @@ function fTramites(cont, { d, c, tr }) {
 const ACC4 = {
   riesgoinfo: () => { document.getElementById('dlg-riesgo')?.showModal(); return false; },
   borrapide: (id) => { st.borra = id; }, borrano: () => { st.borra = ''; },
-  borrasi: (id) => { const nom = mios().prospectos.find((x) => x.id === id)?.n; if (!nom) return false; st.borrados = { ...st.borrados, [id]: HOY }; st.bitacora = st.bitacora.map((x) => ({ ...x, t: x.t.split(nom).join('(datos borrados)') })); st.chat = []; st.guiones = quitar(st.guiones, 'p|' + id); st.permisos = quitar(st.permisos, id); st.etapa = quitar(st.etapa, id); st.contacto = quitar(st.contacto, id); st.segui = quitar(st.segui, id); st.misPros = st.misPros.filter((x) => x.id !== id); st.notas = st.notas.filter((x) => x.cliente !== id); st.borra = ''; anota('borró los datos de una persona que lo pidió'); aviso('Datos borrados'); },
+  borrasi: (id) => { const nom = mios().prospectos.find((x) => x.id === id)?.n; if (!nom) return false; vetar(id); st.borrados = { ...st.borrados, [id]: HOY }; st.bitacora = st.bitacora.map((x) => ({ ...x, t: x.t.split(nom).join('(datos borrados)') })); st.chat = []; st.guiones = quitar(st.guiones, 'p|' + id); st.permisos = quitar(st.permisos, id); st.etapa = quitar(st.etapa, id); st.contacto = quitar(st.contacto, id); st.segui = quitar(st.segui, id); st.sec = quitar(st.sec, id); st.secLog = st.secLog.filter((x) => x.k !== id); st.misPros = st.misPros.filter((x) => x.id !== id); st.notas = st.notas.filter((x) => x.cliente !== id); st.borra = ''; anota('borró los datos de una persona que lo pidió'); aviso('Datos borrados'); },
   unico: (v) => { const [id, enFicha] = v.split('|'), d = mios(), c = d.clientes.find((x) => x.id === id), L = pendientesDe(tablero(d, HOY), id).filter((a) => !enFicha || !st.fuera[`${a.tipo}|${a.poliza}`]); if (!c || !L.length) return false; copiar(mensajeUnico(L, c, d.polizas, agente()), 'Mensaje copiado: péguelo en WhatsApp'); return false; },
   fichatab: (t) => { st.ftab = { id: location.hash.slice(3), tab: t }; st.ed = null; st.form = null; st.caso = ''; st.baja = ''; },
   kyc: (v) => { const [cid, k] = v.split('|'), x = st.kyc[cid] || {}; st.kyc = { ...st.kyc, [cid]: { ...x, [k]: x[k] ? '' : HOY } }; anota(`${x[k] ? 'quitó' : 'marcó'} un dato del expediente de ${nombreDe(cid)}`); },
@@ -1804,6 +2036,127 @@ const ACC4 = {
   regresa: (id) => { const n = mios().bajas.find((x) => x.id === id)?.n; st.bajas = quitar(st.bajas, id); anota(`volvió como cliente ${n}`); guardar(); abrirForm('nueva', { cliente: id }); return false; },
   vuelve: (id) => { const b = st.bajas[id]; if (!b) return false; for (const p of b.cerradas) cambiaPol(p, { terminada: null }); const n = mios().bajas.find((x) => x.id === id)?.n; st.bajas = quitar(st.bajas, id); anota(`devolvió a la cartera a ${n}`); aviso('Volvió a la cartera'); },
 };
+
+// Pantalla "Asistente", el aviso de cada pantalla y las acciones del seguimiento. Las reglas están en src/asistente.js.
+const ctxAsis = () => ({
+  agente: agente(), numero: st.rol === 'agente' ? ACCESOS[st.quien].numero || '' : '', cad: st.cad, reglas: reglasDe(), reclamos: misRec(), segCli: st.segCli,
+  segAseg: Object.fromEntries(Object.entries(st.segAseg).filter(([k]) => k.startsWith(yo() + '|')).map(([k, v]) => [k.slice(yo().length + 1), v])),
+  ver: { prospectos: puede('prospectos'), comisiones: puede('comisiones') && esTitular(), tramites: puede('tramites'), fuga: puede('fuga') },
+  mail: Object.fromEntries(Object.entries(st.mailAseg).filter(([k]) => k.startsWith(yo() + '|')).map(([k, v]) => [k.slice(yo().length + 1), v])),
+});
+function tiraAsis(n, extra = '') {
+  if (!n) return '';
+  const ir_ = n.ficha ? boton('fichatab', n.ficha, esc(n.b)) : n.ir ? (n.ir.startsWith('c-') ? `<button class="btn sec ch" data-ir="${esc(n.ir)}">${esc(n.b)}</button>` : boton('tab', n.ir, esc(n.b))) : '';
+  return `<div class="asis-nota">${ico(ICO.asistente)}<p><b>Su asistente:</b> ${esc(n.t)}</p>${ir_}${extra}</div>`;
+}
+const PASO_T = { correo: 'Primer mensaje', recordatorio: 'Recordatorio', llamada: 'Llamar' };
+const QUIEN_T = { cliente: 'Cliente', aseguradora: 'Aseguradora', prospecto: 'Prospecto', turno: 'Prospecto' };
+const idSec = (x) => `${x.tipo}|${x.clave}`, mayus = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const correoDe = (para, m) => `mailto:${encodeURIComponent(para || '')}?subject=${encodeURIComponent(m.asunto)}&body=${encodeURIComponent(m.cuerpo)}`;
+const abrirSec = (x) => (x.tipo === 'cliente' ? `<button class="btn sec ch" data-ir="c-${esc(x.clave)}">Abrir ficha</button>` : x.tipo === 'aseguradora' ? '' : boton('tab', 'prospectos', 'Ver prospectos'));
+const contesto = (x) => (x.tipo === 'aseguradora' ? 'Ya contestaron' : 'Ya respondió');
+const noMas = (x) => (x.tipo === 'prospecto' || x.tipo === 'turno' ? boton('retiro', x.clave, 'Pidió que no le contacte') : '');
+function tarjetaMensaje(x, d, ctx) {
+  const m = mensajeDe(x, d, ctx), k = idSec(x);
+  const correo = x.correo || x.tipo === 'aseguradora' ? `<a class="btn ch" href="${correoDe(x.correo, m)}">Preparar correo</a>` : '<span class="chip atencion">Falta el correo</span>';
+  return `<div class="hall">${dot(x.nivel)}<div><b>${esc(x.nombre)}</b> <span class="chip">${QUIEN_T[x.tipo]}</span> <span class="chip ${x.paso === 'recordatorio' ? 'atencion' : ''}">${PASO_T[x.paso]}</span><p>${esc(x.motivo)}</p><details><summary>Ver el mensaje</summary><div class="mensaje">${esc(m.cuerpo)}</div></details><div class="bt">${correo}${puede('whatsapp') && x.tel ? boton('seccopia', k, 'Copiar para WhatsApp') : ''}${boton('secenvio', k, 'Ya lo envié')}${x.paso === 'recordatorio' ? boton('secrespondio', k, contesto(x)) : ''}${noMas(x)}</div></div></div>`;
+}
+function tarjetaLlamada(x) {
+  const k = idSec(x);
+  return `<div class="hall">${dot(x.nivel)}<div><b>${esc(x.nombre)}</b> <span class="chip">${QUIEN_T[x.tipo]}</span><p>${esc(x.motivo)}${x.tel ? ` Teléfono: <span class="mono">${esc(x.tel)}</span>.` : ''}</p><div class="bt">${boton('secllamada', k, 'Ya llamé', '')}${x.tipo === 'turno' ? '' : boton('secrespondio', k, contesto(x))}${abrirSec(x)}${noMas(x)}</div></div></div>`;
+}
+const filaLuego = (x) => `<div class="hall">${dot('amarillo')}<div><b>${esc(x.nombre)}</b><p>${PASO_T[x.paso]} el ${dicho(x.vence)}</p>${x.s?.correo ? `<div class="bt">${boton('secrespondio', idSec(x), contesto(x))}${noMas(x)}</div>` : ''}</div></div>`;
+const recortada = (l, f, n, que) => `${l.slice(0, n).map(f).join('')}${l.length > n ? `<details><summary>Ver ${l.length - n} ${que} más</summary>${l.slice(n).map(f).join('')}</details>` : ''}`;
+function asistenteV(cont, d) {
+  const ctx = ctxAsis(), P = parteDelDia(d, HOY, ctx), deHoy = P.cola.filter((x) => x.vence <= HOY), msj = deHoy.filter((x) => x.paso !== 'llamada'), lla = deHoy.filter((x) => x.paso === 'llamada');
+  const luego = P.cola.filter((x) => x.vence > HOY && entre(HOY, x.vence) <= 14), hecho = st.secLog.filter((x) => x.r === yo()).slice(-5).reverse(), T = tablero(d, HOY), M = porMes(d.polizas, HOY);
+  const cifra = (tab, valor, texto) => `<button data-acc="tab" data-id="${tab}"><b>${valor}</b><span>${texto}</span></button>`;
+  const fila = (x) => `<div class="hall">${dot(x.nivel)}<div><b>${esc(x.titulo)}</b><p>${esc(x.area)}. ${esc(x.detalle)}</p></div>${x.ir.startsWith('c-') ? `<button class="btn sec ch" data-ir="${esc(x.ir)}">Abrir</button>` : x.ir === 'asistente' ? '' : boton('tab', x.ir, 'Abrir')}</div>`;
+  const correoParte = `mailto:?subject=${encodeURIComponent(`Mi parte del ${dicho(HOY)}`)}&body=${encodeURIComponent(`${P.resumen}\n\n${P.items.slice(0, 8).map((x) => `- ${x.titulo}. ${x.detalle}`).join('\n')}`)}`;
+  const opciones = (l, v) => l.map((n) => `<option value="${n}" ${n === v ? 'selected' : ''}>${n} día${n === 1 ? '' : 's'}</option>`).join('');
+  cont.innerHTML = `<div class="cifras cuatro">${cifra('clientes', d.clientes.length, `clientes, ${d.polizas.length} pólizas`)}${cifra('reporte', corto(d.polizas.reduce((s, p) => s + p.prima, 0)), 'en primas al año')}${cifra('cobros', corto(T.enJuego), 'en juego este mes')}${ctx.ver.comisiones ? cifra('comisiones', corto(M.reduce((s, x) => s + x.comision, 0)), 'de comisión en 12 meses') : cifra('cobros', T.nAtrasados, 'cobros atrasados')}</div>
+  <section class="caja"><h3>Su parte del ${dicho(HOY)}</h3><p class="sub">${esc(P.resumen)} Primero lo más urgente.</p>${recortada(P.items, fila, 6, 'asuntos') || vacio('Nada pendiente hoy.')}<div class="bt"><a class="btn sec ch" href="${correoParte}">Preparar correo con este parte</a></div><p class="nota">Es para usted: lleva nombres y montos de sus clientes.</p></section>
+  <section class="caja"><h3>${msj.length ? `Mensajes por enviar hoy (${msj.length})` : 'No hay mensajes por enviar hoy'}</h3><p class="sub">Ya están escritos. Envíelos desde su correo o su WhatsApp y toque «Ya lo envié»: así llevo la cuenta y le recuerdo el siguiente paso.</p>${recortada(msj, (x) => tarjetaMensaje(x, d, ctx), 6, 'mensajes')}</section>
+  ${lla.length ? `<section class="caja"><h3>Llamadas de hoy (${lla.length})</h3>${recortada(lla, tarjetaLlamada, 6, 'llamadas')}</section>` : ''}
+  <section class="caja"><h3>Lo que sigue</h3>${luego.length ? recortada(luego, filaLuego, 6, 'pasos') : vacio('Nada programado en los próximos 14 días.')}${hecho.length ? `<h3 style="margin-top:16px">Anotado hoy</h3>${hecho.map((x) => `<div class="hall">${dot('verde')}<div><p>${esc(mayus(x.texto))}</p></div>${boton('secdeshacer', x.id, 'Deshacer')}</div>`).join('')}` : ''}</section>
+  <section class="caja"><h3>Cómo doy el seguimiento</h3><p class="sub">Mensaje el primer día, recordatorio después y, si no hay respuesta, le pido llamar. Fines de semana y feriados pasan al día hábil siguiente. Si hay muchos prospectos nuevos, los reparto en varios días.</p><div class="form"><label class="c">Recordatorio a los<select id="f-cad-r" data-cad="recordar">${opciones([1, 2, 3, 4, 5], st.cad.recordar)}</select></label><label class="c">Llamada a los<select id="f-cad-l" data-cad="llamar">${opciones([3, 4, 5, 6, 7, 10], st.cad.llamar)}</select></label><label class="c">Primeros correos a prospectos, por día<select id="f-cad-p" data-cad="porDia">${[5, 10, 20, 30].map((n) => `<option value="${n}" ${n === (st.cad.porDia || CADENCIA.porDia) ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div><p class="nota">Nada se envía solo: usted revisa y envía. A un prospecto solo se le escribe si dio permiso por escrito (Ley 8968 y Ley 8642). Para que los mensajes salgan solos hace falta encender el servidor y un servicio de correo; el WhatsApp automático además pide registrar su número en Meta.</p></section>`;
+  cont.querySelectorAll('[data-cad]').forEach((s) => s.addEventListener('change', () => { const c = { ...st.cad, [s.dataset.cad]: +s.value }; if (c.llamar <= c.recordar) c.llamar = [3, 4, 5, 6, 7, 10].find((n) => n > c.recordar); st.cad = c; guardar(); ir(true); $(s.id)?.focus({ preventScroll: true }); }));
+}
+
+// ── Lo que se anota: cada paso se puede deshacer ──
+const MAPAS_SEC = { prospecto: ['sec', 'segui', 'etapa', 'contacto'], turno: ['sec', 'segui', 'etapa', 'contacto'], cliente: ['segCli', 'contacto'], aseguradora: ['segAseg'] };
+function anotaSec(x, texto, cambiar) {
+  const k = x.tipo === 'aseguradora' ? `${yo()}|${x.clave}` : x.clave, antes = MAPAS_SEC[x.tipo].map((m) => [m, st[m][k] ?? null]), nuevos = [];
+  cambiar(k, nuevos);
+  st.secLog = [...st.secLog, { r: yo(), id: `s${Date.now()}`, k, texto, antes, nuevos }].slice(-20);
+  anota(texto);
+}
+function entradaSec(id) { const i = id.indexOf('|'), tipo = id.slice(0, i), clave = id.slice(i + 1), d = mios(), ctx = ctxAsis(); return { x: porEscribir(d, HOY, ctx).find((y) => y.tipo === tipo && y.clave === clave), d, ctx }; }
+const luegoSec = (s) => { const n = pasoSec(s, HOY, st.cad); return n && n.vence > HOY ? ` Si no responde, el ${dicho(n.vence)} le recuerdo ${n.paso === 'llamada' ? 'llamar' : 'escribir de nuevo'}.` : ''; };
+// Un prospecto al que ya se le escribió o llamó deja de ser nuevo y queda anotado en su historial.
+function tocaProspecto(id, texto, prox = '', respondio = 0) {
+  const a = st.segui[id] || {};
+  if (mios().prospectos.find((p) => p.id === id)?.etapa === 'nuevo') st.etapa[id] = 'contactado';
+  st.contacto[id] = HOY;
+  st.segui = { ...st.segui, [id]: { prox, respondio: a.respondio || respondio, log: [...(a.log || []), { f: HOY, t: texto }].slice(-20) } };
+}
+function marcaSec(x, k, cambio) {
+  const s = { ...x.s, ...cambio, ...(x.ks ? { ks: x.ks } : {}) }, mapa = x.tipo === 'cliente' ? 'segCli' : x.tipo === 'aseguradora' ? 'segAseg' : 'sec';
+  st[mapa] = { ...st[mapa], [k]: s };
+  return s;
+}
+const ACC5 = {
+  seccopia: (id) => { const { x, d, ctx } = entradaSec(id); if (!x) return false; copiar(mensajeDe(x, d, ctx).cuerpo, 'Copiado. Péguelo en WhatsApp y luego toque «Ya lo envié».'); return false; },
+  secenvio: (id) => {
+    const { x } = entradaSec(id); if (!x || x.paso === 'llamada') return false;
+    let s; anotaSec(x, `envió ${x.paso === 'correo' ? 'el mensaje' : 'el recordatorio'} a ${x.nombre}`, (k, nuevos) => {
+      s = marcaSec(x, k, { [x.paso]: HOY });
+      if (x.tipo === 'cliente') st.contacto[k] = HOY;
+      else if (x.tipo === 'aseguradora') for (const i of x.items.filter((y) => y.monto)) { const rid = `rc${Date.now()}`; nuevos.push(rid); st.reclamos = [...st.reclamos, { tenant: yo(), id: rid, aseg: x.clave, mes: 'noviembre', monto: i.monto, fecha: HOY, estado: 'abierto' }]; }
+      else tocaProspecto(k, x.paso === 'correo' ? 'Le escribí' : 'Le envié el recordatorio');
+    });
+    aviso(`Anotado.${luegoSec(s)}`);
+  },
+  secrespondio: (id) => {
+    const { x } = entradaSec(id); if (!x) return false; const pros = x.tipo === 'prospecto';
+    anotaSec(x, `anotó que ${x.nombre} respondió`, (k) => { marcaSec(x, k, { respondio: HOY }); if (x.tipo === 'cliente') st.contacto[k] = HOY; if (pros) tocaProspecto(k, 'Respondió', HOY, 1); });
+    aviso(pros ? 'Respondió: le dejo la llamada para hoy.' : 'Anotado. No insisto más con esto.');
+  },
+  secllamada: (id) => {
+    const { x } = entradaSec(id); if (!x) return false; const pros = x.tipo === 'prospecto' || x.tipo === 'turno';
+    anotaSec(x, `llamó a ${x.nombre}`, (k) => { marcaSec(x, k, { llamada: HOY }); if (x.tipo === 'cliente') st.contacto[k] = HOY; if (pros) tocaProspecto(k, 'Le llamé', masDias(HOY, 7)); });
+    aviso(pros ? `Anotado. Le recuerdo volver a llamar el ${dicho(masDias(HOY, 7))}.` : 'Anotado.');
+  },
+  secdeshacer: (id) => {
+    const e = st.secLog.find((y) => y.id === id && y.r === yo()); if (!e) return false;
+    for (const [m, v] of e.antes) { const o = { ...st[m] }; if (v === null) delete o[e.k]; else o[e.k] = v; st[m] = o; }
+    if (e.nuevos?.length) st.reclamos = st.reclamos.filter((r) => !e.nuevos.includes(r.id));
+    st.secLog = st.secLog.filter((y) => y !== e); anota(`deshizo: ${e.texto}`); aviso('Deshecho.');
+  },
+};
+// El aviso que va arriba de cada pantalla; en Hoy resume el día.
+function avisoPantalla(tab, t, d, m) {
+  if (tab === 'asistente' || !puede(t.f) || (m && m.rol !== 'titular' && ['aseguradoras', 'comisiones', 'reporte', 'equipo', 'importar'].includes(tab))) return null;
+  if (tab !== 'hoy') return notaDe(tab, d, HOY, ctxAsis());
+  const p = parteDelDia(d, HOY, ctxAsis()), uno = p.items[0];
+  return { t: `${p.resumen}${uno ? ` Lo primero: ${uno.titulo}.` : ''}`.replace(/\.\./g, '.'), ir: 'asistente', b: 'Ver mi parte' };
+}
+// En Prospectos: qué paso de la secuencia le toca a cada uno.
+function chipSec(p) {
+  if (!p.puede || !abierta(p) || p.turno) return '';
+  if (!p.sec?.correo) return p.etapa === 'nuevo' && !p.sec ? ' <span class="chip atencion">Primer mensaje pendiente</span>' : '';
+  const s = pasoSec(p.sec, HOY, st.cad); if (!s) return '';
+  return ` <span class="chip ${s.vence <= HOY ? 'atencion' : ''}">${s.paso === 'llamada' ? 'Llamar' : 'Recordatorio'} ${s.vence <= HOY ? 'hoy' : `el ${dicho(s.vence)}`}</span>`;
+}
+const respuestaParte = () => { const p = parteDelDia(mios(), HOY, ctxAsis()); return { t: p.resumen, l: p.items.slice(0, 6).map((x) => `${x.titulo}. ${x.detalle}`.replace(/\.\./g, '.')) }; };
+// Cuántos mensajes y llamadas tocan hoy, para el menú.
+const cuentaAsis = () => { const n = porEscribir(mios(), HOY, ctxAsis()).filter((x) => x.vence <= HOY).length; return n ? ` <span class="cuenta">${n}</span>` : ''; };
+// El aviso de la ficha; si hoy toca escribirle a ese cliente, lleva al mensaje.
+const porMandar = (c, d, ctx) => porEscribir(d, HOY, ctx).find((x) => x.tipo === 'cliente' && x.clave === c.id && x.paso !== 'llamada' && x.vence <= HOY);
+function avisoFicha(c, d, tab) {
+  const ctx = ctxAsis(), x = porMandar(c, d, ctx);
+  return { t: notaCliente(c, d, HOY, ctx), ...(x && tab !== 'avisos' ? { ficha: 'avisos', b: 'Ver el mensaje' } : {}) };
+}
 
 // ── Cumplimiento ──
 const ESTN = { controla: ['Lo controla', 'ok'], avisa: ['Le avisa', 'atencion'] };
@@ -1829,10 +2182,12 @@ function informe(d) { const K = revisarCumplimiento(d, HOY), a = d.acredita; ret
 // ── Aseguradoras ──
 const misAseg = (d) => [...new Set([...aseguradorasDe(d), ...(st.asegs[yo()] || [])])].sort();
 function aseguradoras(cont, d) {
-  const l = misAseg(d), n = new Set(Object.values(d.representa).filter(Boolean)).size;
+  const l = misAseg(d), mias = [...new Set(Object.values(d.representa).filter(Boolean))].sort(), n = mias.length;
   cont.innerHTML = `<section class="caja"><h3>${n > 1 ? `Agente no exclusivo: ${n} aseguradoras` : n ? 'Agente exclusivo: una aseguradora' : 'Todavía no hay aseguradoras'}</h3><p class="sub">Elija con cuál vende cada seguro. Es una sola por tipo: un agente no puede llevar dos aseguradoras que compitan en el mismo seguro (Ley 8653, art. 26). Comparar aseguradoras es trabajo de una sociedad corredora.</p>
     <div class="form ancho">${Object.keys(d.representa).map((r, i) => { const k = d.polizas.filter((p) => p.ramo === r).length; return `<label class="c">${esc(r)}${k ? `, ${pl(k, 'póliza')}` : ''}<select id="r-${i}" data-ramo="${esc(r)}"><option value="">No lo vendo</option>${l.map((a) => `<option ${d.representa[r] === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></label>`; }).join('')}</div></section>
+  ${mias.length ? `<section class="caja"><h3>Su contacto en cada aseguradora</h3><p class="sub">Su asistente dirige a estas direcciones lo pendiente: comisiones, plazos y cambios en listas.</p><div class="form ancho">${mias.map((a, i) => `<label class="c">Correo en ${esc(a)}<input type="text" inputmode="email" id="f-mail${i}" data-mail="${esc(a)}" maxlength="80" value="${esc(st.mailAseg[`${yo()}|${a}`] || '')}"></label>`).join('')}</div></section>` : ''}
   <section class="caja"><h3>Agregar otra aseguradora</h3><div class="form"><label class="c">Nombre<input type="text" id="f-na" data-campo="na" maxlength="40" value="${esc(campo('na'))}"></label></div><div class="bt">${boton('nuevaaseg', '', 'Agregar aseguradora', '')}</div></section>`;
+  cont.querySelectorAll('[data-mail]').forEach((x) => x.addEventListener('change', () => { const v = x.value.trim(), k = `${yo()}|${x.dataset.mail}`; if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { aviso('Revise el correo: debe verse como nombre@empresa.com'); x.value = st.mailAseg[k] || ''; return; } st.mailAseg = { ...st.mailAseg, [k]: v }; guardar(); aviso(v ? 'Correo guardado' : 'Correo borrado'); }));
   cont.querySelectorAll('[data-ramo]').forEach((s) => s.addEventListener('change', () => { const r = s.dataset.ramo, k = d.polizas.filter((p) => p.ramo === r && p.aseg !== s.value).length; if (k) aviso(`Tiene ${pl(k, 'póliza')} de ${r.toLowerCase()} con ${d.representa[r]}: no se puede cambiar mientras estén activas`); else st.representa[yo()] = { ...st.representa[yo()], [r]: s.value }; guardar(); ir(true); $(s.id)?.focus(); }));
 }
 
@@ -1933,13 +2288,14 @@ function fichaProspecto(p) {
   const id = esc(p.id), sigue = p.puede && abierta(p), datos = [p.tel, p.correo, p.nota].filter(Boolean).map(esc).join(' · ');
   const seguir = `<details class="segui"><summary>Anotar seguimiento${p.log.length ? ` (${p.log.length} anotado${p.log.length === 1 ? '' : 's'})` : ''}</summary>${p.log.slice().reverse().map((x) => `<p class="nota"><span class="mono">${dicho(x.f)}</span> ${esc(x.t)}</p>`).join('')}<div class="form"><label class="c">¿Qué pasó?<input type="text" id="f-sn-${id}" data-campo="sn-${id}" maxlength="200" value="${esc(campo('sn-' + p.id))}" placeholder="No anote datos de salud"></label><label class="c">¿Le respondió?<select id="f-sr-${id}" data-campo="sr-${id}">${[['', 'Sin respuesta'], ['si', 'Sí, respondió']].map(([v, t]) => `<option value="${v}" ${campo('sr-' + p.id) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="c">Volver a contactar el<input type="date" id="f-sf-${id}" data-campo="sf-${id}" min="${HOY}" value="${esc(campo('sf-' + p.id, masDias(HOY, 7)))}"></label></div><div class="bt">${boton('segui', p.id, 'Guardar seguimiento', '')}${boton('perdido', p.id, 'No le interesa')}</div></details>`;
   const botones = !abierta(p) ? (p.etapa === 'ganado' ? (st.ganados[p.id] ? `<a class="btn sec ch" href="#c-${esc(st.ganados[p.id])}">Abrir cliente</a>` : boton('etapa0', p.id, 'Deshacer')) : boton('reabrir', p.id, 'Volver a atenderle')) : !p.puede ? boton('permiso', p.id, 'Ya me dio permiso por escrito') : (SIG[p.etapa] ? boton('etapa', p.id, SIG[p.etapa][1], '') : '') + boton('compro', p.id, 'Compró: pasarlo a cliente', p.etapa === 'cotizado' ? '' : 'sec');
-  return `<div class="hall"><span class="puntaje" title="Prioridad de 0 a 100">${p.puntos}</span><div><b>${esc(p.n)}</b>${p.turno ? ` <span class="chip ${p.turno.d <= 0 ? 'atencion' : ''}">${dot(p.turno.nivel)} ${p.turno.texto}</span>` : ''}<p>${[p.ramo && esc(p.ramo), p.valor ? `unos ${colones(p.valor)} al año` : ''].filter(Boolean).join(', ') || 'Sin seguro de interés anotado'}. ${frase(p.razones)}.</p>${datos ? `<p>${datos}</p>` : ''}${p.log.length ? `<p class="nota">Última anotación, ${dicho(p.log.at(-1).f)}: ${esc(p.log.at(-1).t)}</p>` : ''}<div class="bt">${botones}</div>${sigue ? seguir : ''}${sigue && p.ramo ? guion('p|' + p.id, 'Escribir el mensaje con IA') : ''}${abierta(p) ? noContactar(p) : ''}</div><span class="chip">${ETAPA[p.etapa]}</span></div>`;
+  return `<div class="hall"><span class="puntaje" title="Prioridad de 0 a 100">${p.puntos}</span><div><b>${esc(p.n)}</b>${p.turno ? ` <span class="chip ${p.turno.d <= 0 ? 'atencion' : ''}">${dot(p.turno.nivel)} ${p.turno.texto}</span>` : ''}${chipSec(p)}<p>${[p.ramo && esc(p.ramo), p.valor ? `unos ${colones(p.valor)} al año` : ''].filter(Boolean).join(', ') || 'Sin seguro de interés anotado'}. ${frase(p.razones)}.</p>${datos ? `<p>${datos}</p>` : ''}${p.log.length ? `<p class="nota">Última anotación, ${dicho(p.log.at(-1).f)}: ${esc(p.log.at(-1).t)}</p>` : ''}<div class="bt">${botones}</div>${sigue ? seguir : ''}${sigue && p.ramo ? guion('p|' + p.id, 'Escribir el mensaje con IA') : ''}${abierta(p) ? noContactar(p) : ''}</div><span class="chip">${ETAPA[p.etapa]}</span></div>`;
 }
 function prospectos(cont, d) {
   const todos = d.prospectos.map((p) => ({ ...prioridad(p, HOY), turno: turno(p, HOY) })), f = FILTROS.some(([k]) => k === campo('pf')) ? campo('pf') : 'abiertos', q = llano(campo('pbusca'));
-  const orden = porAtender(d.prospectos, HOY).map((p) => p.id), l = todos.filter((p) => enFiltro(p, f) && (!q || llano([p.n, p.tel, p.correo, p.ramo, p.nota].join(' ')).includes(q))).sort((a, b) => (f === 'abiertos' ? orden.indexOf(a.id) - orden.indexOf(b.id) : b.puntos - a.puntos));
-  const ver = +campo('pver', 15) || 15, hoyToca = todos.filter((p) => p.puede && p.turno && p.turno.d <= 0).length;
-  cont.innerHTML = `<section class="caja"><h3>Seguimiento de prospectos</h3><p class="sub">${hoyToca ? `<b>${pl(hoyToca, 'persona')}</b> por contactar hoy. ` : ''}Primero quien toca llamar hoy; después, el puntaje de 0 a 100, que se explica en cada uno. <small>Cada oferta necesita permiso escrito de la persona (Ley 8968). Usted es responsable de contactar solo con permiso y de guardar la constancia.</small></p><input type="search" id="f-pbusca" data-campo="pbusca" value="${esc(campo('pbusca'))}" placeholder="Nombre, teléfono, correo o seguro" aria-label="Buscar prospecto"><div class="filtros" role="group" aria-label="Etapa" style="margin-top:10px">${FILTROS.map(([k, n]) => `<button data-acc="pfiltro" data-id="${k}" aria-pressed="${f === k}">${n} (${todos.filter((p) => enFiltro(p, k)).length})</button>`).join('')}</div>${l.slice(0, ver).map(fichaProspecto).join('') || vacio(q ? 'Nadie coincide con esa búsqueda.' : f === 'sin' ? 'No hay contactos sin permiso.' : 'No hay prospectos en esta etapa.')}${l.length > ver ? `<div class="bt">${boton('pver', String(ver + 30), `Ver más (quedan ${l.length - ver})`)}</div>` : ''}${f === 'sin' ? '<p class="nota">No se les ofrece nada hasta que den su consentimiento por escrito.</p>' : ''}</section>
+  const llam = new Set(porEscribir(d, HOY, ctxAsis()).filter((x) => x.paso === 'llamada' && x.vence <= HOY).map((x) => x.clave));
+  const orden = porAtender(d.prospectos, HOY).map((p) => p.id), l = todos.filter((p) => enFiltro(p, f) && (!q || llano([p.n, p.tel, p.correo, p.ramo, p.nota].join(' ')).includes(q))).sort((a, b) => (f === 'abiertos' ? llam.has(b.id) - llam.has(a.id) || orden.indexOf(a.id) - orden.indexOf(b.id) : b.puntos - a.puntos));
+  const ver = +campo('pver', 15) || 15;
+  cont.innerHTML = `<section class="caja"><h3>Seguimiento de prospectos</h3><p class="sub">Primero quien toca llamar hoy; después, el puntaje de 0 a 100, que se explica en cada uno. <small>Cada oferta necesita permiso escrito de la persona (Ley 8968). Usted es responsable de contactar solo con permiso y de guardar la constancia.</small></p><input type="search" id="f-pbusca" data-campo="pbusca" value="${esc(campo('pbusca'))}" placeholder="Nombre, teléfono, correo o seguro" aria-label="Buscar prospecto"><div class="filtros" role="group" aria-label="Etapa" style="margin-top:10px">${FILTROS.map(([k, n]) => `<button data-acc="pfiltro" data-id="${k}" aria-pressed="${f === k}">${n} (${todos.filter((p) => enFiltro(p, k)).length})</button>`).join('')}</div>${l.slice(0, ver).map(fichaProspecto).join('') || vacio(q ? 'Nadie coincide con esa búsqueda.' : f === 'sin' ? 'No hay contactos sin permiso.' : 'No hay prospectos en esta etapa.')}${l.length > ver ? `<div class="bt">${boton('pver', String(ver + 30), `Ver más (quedan ${l.length - ver})`)}</div>` : ''}${f === 'sin' ? '<p class="nota">No se les ofrece nada hasta que den su consentimiento por escrito.</p>' : ''}</section>
   ${cajaExclientes(d)}
   ${nuevoProspecto(d)}`;
 }
@@ -1996,11 +2352,11 @@ async function leerIA() {
 const quienChat = () => yo() + st.usuario;
 const burbuja = (x) => `<div class="yo">${esc(x.q)}</div><div class="mensaje" ${x.espera ? 'id="viva"' : 'style="white-space:pre-line"'}>${esc(x.espera && !x.t ? 'Pensando…' : x.t)}${x.l?.length ? `<ul>${x.l.map((y) => `<li>${esc(y)}</li>`).join('')}</ul>` : ''}${x.espera ? '' : `<br><small style="color:var(--suave)">${x.ia ? 'Respondió la IA. Verifique antes de actuar.' : 'Respondieron las reglas.'}</small>`}</div>`;
 function chat(cont) {
-  const S = IA ? ['¿A quién llamo primero y por qué?', 'Escríbale a Marta para cobrarle con amabilidad', 'Resuma mi semana en tres líneas', '¿Qué me preocupa más de cumplimiento?', '¿A quién le puedo ofrecer algo?'] : ['¿A quién llamo primero?', '¿Qué se vence pronto?', '¿Cuánta comisión me falta?', '¿Quién se me puede ir?', '¿Qué puedo ofrecer?'], ch = st.chat.filter((x) => x.r === quienChat()), ocup = ch.some((x) => x.espera);
+  const S = IA ? ['¿A quién llamo primero y por qué?', 'Escríbale a Marta para cobrarle con amabilidad', 'Resuma mi semana en tres líneas', '¿Qué me preocupa más de cumplimiento?', '¿A quién le puedo ofrecer algo?'] : ['¿Qué tengo para hoy?', '¿A quién llamo primero?', '¿Qué se vence pronto?', '¿Cuánta comisión me falta?', '¿Quién se me puede ir?', '¿Qué puedo ofrecer?'], ch = st.chat.filter((x) => x.r === quienChat()), ocup = ch.some((x) => x.espera);
   cont.innerHTML = `<section class="caja"><h3>Pregúntele a su cartera ${chipIA()}</h3><p class="sub">${IA ? `Contesta ${IA.n} con los datos de esta cartera. Los nombres de sus clientes, prospectos y asegurados se cambian por códigos antes de enviarlos. No escriba otros datos personales.` : 'Contesta con reglas y solo entiende estos temas.'}</p><div class="chat" aria-live="polite">${ch.map(burbuja).join('')}</div>${ocup ? `<div class="bt" style="margin-bottom:12px">${boton('detener', '', 'Detener')}</div>` : `<div class="bt" style="margin-bottom:12px">${S.map((q) => boton('pregunta', q, q)).join('')}${ch.length ? boton('borrachat', '', 'Limpiar conversación') : ''}</div>`}<form id="fq" class="form" style="grid-template-columns:minmax(0,1fr) auto"><input type="text" id="f-preg" data-campo="preg" value="${esc(campo('preg'))}" maxlength="500" placeholder="Escriba su pregunta" aria-label="Pregunta"><button class="btn" ${ocup ? 'disabled' : ''}>Preguntar</button></form>${pieIA()}</section>`;
   $('fq').addEventListener('submit', (e) => { e.preventDefault(); const q = campo('preg').trim(); if (q && !ocup) { st.campos.preg = ''; preguntar(q); } });
 }
-const conReglas = (q) => (!esTitular() && /comisi/i.test(q) ? { t: 'Las comisiones solo las ve el titular del despacho.', l: [] } : copiloto(q, mios(), HOY));
+const conReglas = (q) => (/\b(parte del d[ií]a|mi parte|resumen|seguimiento|qu[eé] (tengo|debo hacer)|mi d[ií]a|para hoy|correos|mensajes)\b/i.test(q) ? respuestaParte() : !esTitular() && /comisi/i.test(q) ? { t: 'Las comisiones solo las ve el titular del despacho.', l: [] } : copiloto(q, mios(), HOY));
 async function preguntar(q) {
   const x = { r: quienChat(), q, t: '', l: [] }, previas = st.chat.filter((y) => y.r === x.r && y.ia).slice(-4), poner = () => { st.chat = st.chat.slice(-12); guardar(); if (st.tab[yo()] === 'copiloto' && !location.hash.startsWith('#c-')) ir(true); };
   st.chat.push(x);
@@ -2132,7 +2488,7 @@ function tarjetaPoliza(p, c) {
 }
 function datosCliente(c) {
   if (st.ed?.id === c.id && st.form?.modo === 'cliente') return `<section class="caja" id="edcli"><h3>Editar datos</h3>${camposCliente()}<div class="bt">${boton('guardacli', c.id, 'Guardar datos', '')}${boton('cierracli', '', 'Cancelar')}</div></section>`;
-  const l = [[c.empresa ? 'Cédula jurídica' : 'Identificación', c.ced ? esc(c.ced) : ''], ...(c.empresa ? [['Contacto', c.persona ? esc(c.persona) : '']] : []), ['Teléfono', c.tel ? `<a href="tel:${esc(c.tel.replace(/[^\d+]/g, ''))}">${esc(c.tel)}</a>` : ''], ['Correo', c.correo ? `<a href="mailto:${esc(c.correo)}">${esc(c.correo)}</a>` : ''], ['Dirección', c.dir ? esc(c.dir) : ''], ['Actividad u ocupación', c.act ? esc(c.act) : '']];
+  const l = [[c.empresa ? 'Cédula jurídica' : 'Identificación', c.ced ? esc(c.ced) : ''], ...(c.empresa ? [['Contacto', c.persona ? esc(c.persona) : '']] : []), ['Teléfono', c.tel ? `<a href="tel:${esc(c.tel.replace(/[^\d+]/g, ''))}">${esc(c.tel)}</a>` : ''], ['Correo', c.correo ? `<a href="mailto:${encodeURIComponent(c.correo)}">${esc(c.correo)}</a>` : ''], ['Dirección', c.dir ? esc(c.dir) : ''], ['Actividad u ocupación', c.act ? esc(c.act) : '']];
   return `<section class="caja"><h3>Datos de contacto</h3><dl class="datos-c">${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b || '<span class="chip atencion">Falta</span>'}</dd></div>`).join('')}</dl><div class="bt">${boton('editacli', c.id, 'Editar datos')}</div></section>`;
 }
 const ACC3 = {
@@ -2164,7 +2520,7 @@ const ACC = {
   plus: (id) => { st.plus[yo()] = [...new Set([...st.plus[yo()], id])]; aviso('Plus activado en la demostración'); }, sinplus: (id) => { st.plus[yo()] = st.plus[yo()].filter((x) => x !== id); },
   hecho: (id) => { st.hechos[id] = /^cobro-/.test(id) ? (+st.hechos[id] || 0) + 1 : 1; anota(`marcó resuelto ${id.replace('-', ' ')}`); aviso('Listo, resuelto'); },
   deshacer: (id) => { const n = +st.hechos[id] || 0, pr = st.primas.filter((x) => 'cobro-' + x.poliza === id && x.tenant === yo() && x.n === n).at(-1); if (pr?.entregada) { aviso('Esa prima ya se entregó a la aseguradora: no se puede deshacer'); return false; } if (n > 1) st.hechos[id] = n - 1; else st.hechos = quitar(st.hechos, id); st.primas = st.primas.filter((x) => x !== pr); anota(`deshizo ${id.replace('-', ' ')}`); },
-  permiso: (id) => { st.permisos[id] = HOY; anota(`registró el permiso de ${nombreDe(id)}`); aviso('Permiso registrado con fecha de hoy'); }, retiro: (id) => { st.permisos[id] = ''; anota(`registró que ${nombreDe(id)} retiró su permiso`); aviso('Permiso retirado: ya no se le envían ofertas'); },
+  permiso: (id) => { vetar(id, false); st.permisos[id] = HOY; anota(`registró el permiso de ${nombreDe(id)}`); aviso('Permiso registrado con fecha de hoy'); }, retiro: (id) => { vetar(id); st.permisos[id] = ''; anota(`registró que ${nombreDe(id)} retiró su permiso`); aviso('Permiso retirado: ya no se le envían ofertas'); },
   recibi: (id) => { const p = mios().polizas.find((x) => x.id === id); const n = (+st.hechos['cobro-' + id] || 0) + 1; st.hechos['cobro-' + id] = n; st.primas.push({ tenant: yo(), n, id: 'pr' + Date.now(), poliza: id, aseg: p.aseg, monto: cuota(p), fecha: HOY }); anota(`recibió la prima de ${id}`); aviso('Anotada: entréguela a la aseguradora. Está en Cumplimiento'); },
   entregue: (id) => { st.primas = st.primas.map((x) => (x.id === id ? { ...x, entregada: HOY } : x)); anota(`entregó a la aseguradora la prima de ${st.primas.find((x) => x.id === id).poliza}`); aviso('Entrega registrada'); },
   doc: (id) => { const [p, t] = id.split('|'); st.exp[p] = { ...st.exp[p], [t]: HOY }; anota(`registró en ${p}: ${DOCS.find((x) => x.id === t).n.toLowerCase()}`); aviso('Documento registrado con fecha de hoy'); },
@@ -2194,7 +2550,7 @@ const ACC = {
   copiaprop: () => { const a = st.arma, p = precio(a.paquete, a.plus, a.usuarios), x = [...a.plus.map((y) => PLUS.find((z) => z.id === y).n), ...(a.usuarios ? [pl(a.usuarios, 'usuario adicional', 'usuarios adicionales')] : [])]; copiar(`Propuesta: paquete ${paq(a.paquete).n}${x.length ? ' con ' + x.join(', ') : ''}\n\nMensualidad: ${usdT(p.mes)}\nPuesta en marcha (una vez): ${usdT(p.alta)}\nTotal del primer año: ${usdT(p.anio1)}\n\nCon contrato anual (${REBAJA_ANUAL * 100} % menos en la mensualidad): ${usdT(p.anual)} al año; primer año ${usdT(p.anio1Anual)}.\n\nIncluye: ${FUNC.filter((f) => tiene(f.id, a.paquete, a.plus)).map((f) => f.n.toLowerCase()).join(', ')}.\nPrecios en dólares, sin impuestos.`, 'Propuesta copiada'); return false; },
   esc: (id) => { st.mezcla = Object.fromEntries(PAQ.map((p) => [p.id, ESC.find((x) => x[0] === id)[2][p.id] || 0])); },
 };
-Object.assign(ACC, ACC2, ACC3, ACC4);
+Object.assign(ACC, ACC2, ACC3, ACC4, ACC5);
 document.addEventListener('click', (e) => {
   const q = e.target.closest('[data-paso]'); if (q) { irPaso(q.dataset.paso === '0' ? -1 : paso + +q.dataset.paso); return; }
   const b = e.target.closest('[data-acc]'); if (b) { if (ACC[b.dataset.acc](b.dataset.id) !== false) { guardar(); const f = b.dataset; ir(true); vista.querySelector(`[data-acc="${f.acc}"][data-id="${CSS.escape(f.id)}"]`)?.focus({ preventScroll: true }); } return; }
