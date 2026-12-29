@@ -1144,7 +1144,7 @@ Usted eligió cancelar ciento trece mil colones cada trimestre, y el primer pago
 
 Quedamos a sus órdenes.`;
 
-const NOM = ['Ana Ficticia Solano', 'Bernal Ficticio Mora', 'Cecilia Ficticia Vega', 'Danilo Ficticio Ruiz', 'Emilia Ficticia Coto', 'Fabián Ficticio Lara', 'Gloria Ficticia Paz', 'Hernán Ficticio Gil', 'Irene Ficticia Bolaños', 'Javier Ficticio Peña', 'Kattia Ficticia Luna', 'Leonardo Ficticio Ríos', 'Mónica Ficticia Durán', 'Nelson Ficticio Prado', 'Olga Ficticia Sáenz', 'Pablo Ficticio Monge', 'Raquel Ficticia Abarca', 'Saúl Ficticio Trejos', 'Tatiana Ficticia Leiva', 'Ulises Ficticio Barrantes', 'Valeria Ficticia Jara', 'Wálter Ficticio Nava', 'Ximena Ficticia Oses', 'Yolanda Ficticia Picado', 'Agencia Ficticia del Valle', 'Agencia Ficticia Norte Azul', 'Seguros Ficticios Alajuela', 'Zeidy Ficticia Garro', 'Alonso Ficticio Cerdas', 'Berta Ficticia Fallas', 'Carlos Ficticio Umaña', 'Damaris Ficticia Ulate', 'Ernesto Ficticio Salazar', 'Flora Ficticia Segura', 'Gerardo Ficticio Tencio', 'Heidy Ficticia Vindas', 'Ignacio Ficticio Zamora', 'Seguros Ficticios Cartago', 'Laura Ficticia Porras', 'Manuel Ficticio Quesada'];
+const NOM = ['Ana Ficticia Solano', 'Cartera WHW', 'Cecilia Ficticia Vega', 'Danilo Ficticio Ruiz', 'Emilia Ficticia Coto', 'Fabián Ficticio Lara', 'Gloria Ficticia Paz', 'Hernán Ficticio Gil', 'Irene Ficticia Bolaños', 'Javier Ficticio Peña', 'Kattia Ficticia Luna', 'Leonardo Ficticio Ríos', 'Mónica Ficticia Durán', 'Nelson Ficticio Prado', 'Olga Ficticia Sáenz', 'Pablo Ficticio Monge', 'Raquel Ficticia Abarca', 'Saúl Ficticio Trejos', 'Tatiana Ficticia Leiva', 'Ulises Ficticio Barrantes', 'Valeria Ficticia Jara', 'Wálter Ficticio Nava', 'Ximena Ficticia Oses', 'Yolanda Ficticia Picado', 'Agencia Ficticia del Valle', 'Agencia Ficticia Norte Azul', 'Seguros Ficticios Alajuela', 'Zeidy Ficticia Garro', 'Alonso Ficticio Cerdas', 'Berta Ficticia Fallas', 'Carlos Ficticio Umaña', 'Damaris Ficticia Ulate', 'Ernesto Ficticio Salazar', 'Flora Ficticia Segura', 'Gerardo Ficticio Tencio', 'Heidy Ficticia Vindas', 'Ignacio Ficticio Zamora', 'Seguros Ficticios Cartago', 'Laura Ficticia Porras', 'Manuel Ficticio Quesada'];
 const PQ = 'profesional esencial ia profesional esencial profesional ia esencial profesional ia esencial profesional profesional esencial ia profesional esencial ia profesional esencial profesional ia esencial profesional despacho despacho despacho ia esencial profesional ia profesional esencial ia profesional ia profesional despacho ia profesional'.split(' ');
 const PL = { 0: ['retencion'], 1: ['whatsapp'], 3: ['captacion'], 5: ['documentos'], 6: ['soporte'], 11: ['copiloto'], 13: ['reportes'], 15: ['retencion', 'captacion'], 19: ['whatsapp'], 23: ['retencion'], 25: ['soporte'] };
 const USO = [0, 1, 0, 3, 24, 1, 0, 2, 5, 1, 33, 0, 2, 9, 1, 0, 4, 1, 2, 12, 0, 1, 3, 1, 0, 1, 2, 0, 16, 1, 0, 2, 1, 0, 11, 1, 3, 0, 2, 1], CARTERA = [14, 88, 210, 132, 41, 95, 260, 60, 118, 190, 12, 143, 99, 57, 320, 77, 146, 205, 84, 39, 156, 230, 72, 110, 8, 640, 510, 175, 28, 91, 240, 105, 139, 190, 66, 310, 82, 480, 215, 120];
@@ -1260,7 +1260,7 @@ const CLIENTE = {
   titulo: 'Qorx Seguros · Rosaline',
   accesos: {
     ana: { n: 'Rosaline', iniciales: 'RL', opcion: 'Rosaline, Aseguradora Uno', numero: '1234567890', aseg: 'Aseguradora Uno', paquete: 'ia' },
-    bernal: { n: 'Bernal Ficticio Mora', iniciales: 'BM', opcion: 'Segundo acceso, Aseguradora Cuatro', aseg: 'Aseguradora Cuatro', paquete: 'ia' },
+    bernal: { n: 'Cartera WHW', iniciales: 'WH', opcion: 'Cartera WHW, Aseguradora Cuatro', aseg: 'Aseguradora Cuatro', paquete: 'ia' },
   },
 };
 // Pantallas de importar, avisos, comparar, siniestro, nota de voz, vencimientos y seguimiento de comisiones; menú, recorrido y archivos.
@@ -1566,7 +1566,7 @@ async function leerLiq(r, ejemplo) {
 
 // ───────── Accesos ─────────
 // Un solo software: cada acceso tiene su cartera. La copia de un cliente (CLIENTE) solo cambia quién entra y con qué aseguradora.
-const ACCESOS = CLIENTE?.accesos || { ana: { n: 'Ana Ficticia Solano', opcion: 'Ana, varias aseguradoras', paquete: 'ia' }, bernal: { n: 'Bernal Ficticio Mora', opcion: 'Bernal, una sola', paquete: 'profesional' } };
+const ACCESOS = CLIENTE.accesos;
 for (const [t, x] of Object.entries(CLIENTE?.accesos || {})) {
   const solo = (y) => (y.tenant === t ? { ...y, aseg: x.aseg } : y), ac = DATOS.acredita[t];
   DATOS.polizas = DATOS.polizas.map(solo); DATOS.reclamos = DATOS.reclamos.map(solo);
