@@ -1059,7 +1059,7 @@ function mensajeDe(x, d, ctx) {
   return { asunto: `${otra ? 'Recordatorio: pendientes' : 'Pendientes'} de mi cartera, ${ctx.agente}`, cuerpo: `Buenas, estimados de ${x.clave}.\n\nLes escribe ${ctx.agente}${ctx.numero ? `, agente N.º ${ctx.numero}` : ''}. ${otra ? 'Les vuelvo a escribir porque sigue pendiente' : 'Les detallo lo que tengo pendiente con ustedes'}:\n\n${x.items.map((i, n) => `${n + 1}. ${i.t}`).join('\n')}\n\n¿Me ayudan a revisarlo? Muchas gracias.\n\n${ctx.agente}` };
 }
 
-// ── Parte del día ──
+// ── Resumen del día ──
 function parteDelDia(d, hoy, ctx) {
   const T = tablero(d, hoy), K = revisarCumplimiento(d, hoy), nom = (id) => nombreEn(d, id), pol = (id) => todas(d).find((p) => p.id === id);
   const items = [], pon = (area, nivel, titulo, detalle, ir) => items.push({ area, nivel, titulo, detalle, ir });
@@ -2109,10 +2109,10 @@ function asistenteV(cont, d) {
   const luego = P.cola.filter((x) => x.vence > HOY && entre(HOY, x.vence) <= 14), hecho = st.secLog.filter((x) => x.r === yo()).slice(-5).reverse(), T = tablero(d, HOY), M = porMes(d.polizas, HOY);
   const cifra = (tab, valor, texto) => `<button data-acc="tab" data-id="${tab}"><b>${valor}</b><span>${texto}</span></button>`;
   const fila = (x) => `<div class="hall">${dot(x.nivel)}<div><b>${esc(x.titulo)}</b><p>${esc(x.area)}. ${esc(x.detalle)}</p></div>${x.ir.startsWith('c-') ? `<button class="btn sec ch" data-ir="${esc(x.ir)}">Abrir</button>` : x.ir === 'asistente' ? '' : boton('tab', x.ir, 'Abrir')}</div>`;
-  const correoParte = `mailto:?subject=${encodeURIComponent(`Mi parte del ${dicho(HOY)}`)}&body=${encodeURIComponent(`${P.resumen}\n\n${P.items.slice(0, 8).map((x) => `- ${x.titulo}. ${x.detalle}`).join('\n')}`)}`;
+  const correoParte = `mailto:?subject=${encodeURIComponent(`Mi resumen del ${dicho(HOY)}`)}&body=${encodeURIComponent(`${P.resumen}\n\n${P.items.slice(0, 8).map((x) => `- ${x.titulo}. ${x.detalle}`).join('\n')}`)}`;
   const opciones = (l, v) => l.map((n) => `<option value="${n}" ${n === v ? 'selected' : ''}>${n} día${n === 1 ? '' : 's'}</option>`).join('');
   cont.innerHTML = `<div class="cifras cuatro">${cifra('clientes', d.clientes.length, `clientes, ${d.polizas.length} pólizas`)}${cifra('reporte', corto(d.polizas.reduce((s, p) => s + p.prima, 0)), 'en primas al año')}${cifra('cobros', corto(T.enJuego), 'en juego este mes')}${ctx.ver.comisiones ? cifra('comisiones', corto(M.reduce((s, x) => s + x.comision, 0)), 'de comisión en 12 meses') : cifra('cobros', T.nAtrasados, 'cobros atrasados')}</div>
-  <section class="caja"><h3>Su parte del ${dicho(HOY)}</h3><p class="sub">${esc(P.resumen)} Primero lo más urgente.</p>${recortada(P.items, fila, 6, 'asuntos') || vacio('Nada pendiente hoy.')}<div class="bt"><a class="btn sec ch" href="${correoParte}">Preparar correo con este parte</a></div><p class="nota">Es para usted: lleva nombres y montos de sus clientes.</p></section>
+  <section class="caja"><h3>Su resumen del ${dicho(HOY)}</h3><p class="sub">${esc(P.resumen)} Primero lo más urgente.</p>${recortada(P.items, fila, 6, 'asuntos') || vacio('Nada pendiente hoy.')}<div class="bt"><a class="btn sec ch" href="${correoParte}">Preparar correo con este resumen</a></div><p class="nota">Es para usted: lleva nombres y montos de sus clientes.</p></section>
   <section class="caja"><h3>${msj.length ? `Mensajes por enviar hoy (${msj.length})` : 'No hay mensajes por enviar hoy'}</h3><p class="sub">Ya están escritos. Envíelos desde su correo o su WhatsApp y toque «Ya lo envié»: así llevo la cuenta y le recuerdo el siguiente paso.</p>${recortada(msj, (x) => tarjetaMensaje(x, d, ctx), 6, 'mensajes')}</section>
   ${lla.length ? `<section class="caja"><h3>Llamadas de hoy (${lla.length})</h3>${recortada(lla, tarjetaLlamada, 6, 'llamadas')}</section>` : ''}
   <section class="caja"><h3>Lo que sigue</h3>${luego.length ? recortada(luego, filaLuego, 6, 'pasos') : vacio('Nada programado en los próximos 14 días.')}${hecho.length ? `<h3 style="margin-top:16px">Anotado hoy</h3>${hecho.map((x) => `<div class="hall">${dot('verde')}<div><p>${esc(mayus(x.texto))}</p></div>${boton('secdeshacer', x.id, 'Deshacer')}</div>`).join('')}` : ''}</section>
@@ -2176,7 +2176,7 @@ function avisoPantalla(tab, t, d, m) {
   if (tab === 'asistente' || !puede(t.f) || (m && m.rol !== 'titular' && ['aseguradoras', 'comisiones', 'reporte', 'equipo', 'importar'].includes(tab))) return null;
   if (tab !== 'hoy') return notaDe(tab, d, HOY, ctxAsis());
   const p = parteDelDia(d, HOY, ctxAsis()), uno = p.items[0];
-  return { t: `${p.resumen}${uno ? ` Lo primero: ${uno.titulo}.` : ''}`.replace(/\.\./g, '.'), ir: 'asistente', b: 'Ver mi parte' };
+  return { t: `${p.resumen}${uno ? ` Lo primero: ${uno.titulo}.` : ''}`.replace(/\.\./g, '.'), ir: 'asistente', b: 'Ver mi resumen' };
 }
 // En Prospectos: qué paso de la secuencia le toca a cada uno.
 function chipSec(p) {
