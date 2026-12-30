@@ -228,7 +228,7 @@ textarea{font:14px/1.6 var(--mono);min-height:190px;resize:vertical}label.c{disp
 <main id="vista" tabindex="-1"></main>
 </div>
 </div>
-<p class="pie">Datos ficticios; hoy es martes 22 de diciembre de 2026 en la simulación. Las normas que vigila están en Cumplimiento. Qorx es un producto de Tredecim Projects Management. <button id="reiniciar">Reiniciar la demostración</button></p>
+<p class="pie">Datos ficticios; <span id="pie-hoy"></span> Las normas que vigila están en Cumplimiento. Qorx es un producto de Tredecim Projects Management. <button id="reiniciar">Reiniciar la demostración</button></p>
 </div>
 <section id="tour" aria-label="Recorrido" hidden></section>
 <script>
@@ -319,6 +319,9 @@ function menosUnMes(iso) {
 const colones = (n) => '₡' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
 const dicho = (iso) => `${+iso.slice(8)} de ${MES[+iso.slice(5, 7) - 1]}`;
+// El mes n meses antes del de una fecha (el de la liquidación que se revisa) y el día de la semana.
+const mesAntes = (iso, n = 1) => MES[(((+iso.slice(5, 7) - 1 - n) % 12) + 12) % 12];
+const diaSemana = (iso) => ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][new Date(Date.parse(iso)).getUTCDay()];
 const ORDEN = { rojo: 0, naranja: 1, amarillo: 2, verde: 3 };
 const peor = (niveles) => niveles.reduce((a, b) => (ORDEN[b] < ORDEN[a] ? b : a), 'verde');
 const CUOTAS = { mensual: 12, trimestral: 4, semestral: 2, anual: 1 };
@@ -522,7 +525,7 @@ function copiloto(q, d, hoy, funciones) {
   const nombre = d.clientes.find((c) => c.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(' ').some((w) => w.length > 3 && !/^fictici/.test(w) && s.split(/\W+/).includes(w)));
   if (nombre) { const a = T.avisos.filter((x) => x.cliente === nombre.id && x.nivel !== 'verde'); return { t: `${nombre.n} tiene ${d.polizas.filter((p) => p.cliente === nombre.id).length} póliza(s). ${a.length ? 'Pendiente:' : 'No tiene nada pendiente.'}`, l: a.map((x) => `${P(x.poliza).ramo}: ${x.texto.toLowerCase()}, ${colones(x.monto)}`) }; }
   if (/reclam|siniestr|tramit|plazo/.test(s)) { const l = T.tramites.filter((x) => !x.listo); return l.length ? { t: `Hay ${l.length} trámites con plazo de ley corriendo:`, l: lista(l, (x) => `${N(x.cliente)}: ${x.n.toLowerCase()}, límite ${dicho(x.limite)}`) } : vacio('No hay trámites abiertos.'); }
-  if (/comisi/.test(s)) { const r = conciliarTodo(d); return { t: `De las liquidaciones de noviembre falta reclamar ${colones(r.porReclamar)}:`, l: r.porAseg.flatMap((x) => x.filas.map((f) => ({ ...f, aseg: x.aseg }))).filter((f) => f.estado === 'falta' || f.estado === 'menos').map((f) => `${f.aseg}, ${f.poliza}, ${N(P(f.poliza).cliente)}: esperaba ${colones(f.esperada)} y llegó ${colones(f.pagada)}`) }; }
+  if (/comisi/.test(s)) { const r = conciliarTodo(d); return { t: `De las liquidaciones de ${d.mesLiq || mesAntes(hoy)} falta reclamar ${colones(r.porReclamar)}:`, l: r.porAseg.flatMap((x) => x.filas.map((f) => ({ ...f, aseg: x.aseg }))).filter((f) => f.estado === 'falta' || f.estado === 'menos').map((f) => `${f.aseg}, ${f.poliza}, ${N(P(f.poliza).cliente)}: esperaba ${colones(f.esperada)} y llegó ${colones(f.pagada)}`) }; }
   if (/\bir\b|irse|perder|fuga|riesgo|retener/.test(s)) { const l = d.clientes.map((c) => fuga(c, d.polizas, hoy)).filter((x) => x.puntos >= 40).sort((a, b) => b.puntos - a.puntos); return l.length ? { t: 'Estos clientes son los que más riesgo tienen de irse:', l: lista(l, (x) => `${N(x.cliente)} (${x.puntos} de 100): ${x.razones.slice(0, 2).join('; ').toLowerCase()}`) } : vacio('Ningún cliente pasa de 40 puntos de riesgo.'); }
   if (/ofrec|vender|cruzad|oportunidad/.test(s)) { const l = d.clientes.flatMap((c) => cruzada(c, d.polizas)).filter((x) => x.ok); return l.length ? { t: 'Puede ofrecer esto a clientes que sí dieron permiso:', l: lista(l, (x) => `${N(x.cliente)}: ${x.ramo.toLowerCase()}`) } : vacio('No hay oportunidades con permiso registrado.'); }
   if (/renov|venc/.test(s)) { const l = T.avisos.filter((x) => x.tipo === 'renovacion' && x.nivel !== 'verde'); return l.length ? { t: `Hay ${l.length} renovaciones en los próximos 60 días:`, l: lista(l, (x) => `${N(x.cliente)}, ${P(x.poliza).ramo.toLowerCase()}: ${dicho(x.fecha)}, ${colones(x.monto)}`) } : vacio('No hay renovaciones pendientes en 60 días.'); }
@@ -996,9 +999,9 @@ const asegDe = (d, t) => todas(d).find((p) => p.id === t.poliza)?.aseg || d.poli
 function pendientesCon(d, aseg, hoy, ctx, T, s) {
   const l = [];
   if (ctx.ver.comisiones) {
-    const r = conciliarTodo(d).porAseg.find((x) => x.aseg === aseg), abiertos = ctx.reclamos.filter((x) => x.aseg === aseg && x.estado !== 'pagado'), nov = abiertos.find((x) => x.mes === 'noviembre'), k = 'com|noviembre';
-    if (r?.porReclamar && !nov) l.push({ k, monto: r.porReclamar, t: `Comisiones de noviembre: encontré ${colones(r.porReclamar)} de diferencia en ${enPolizas(r.filas)}.` });
-    else if (nov && (ORDEN[seguimiento(nov, hoy).nivel] <= 1 || s?.ks?.includes(k))) l.push({ k, t: `Mi reclamo de comisiones de noviembre por ${colones(nov.monto)}, enviado el ${dicho(nov.fecha)}, sigue pendiente.` });
+    const r = conciliarTodo(d).porAseg.find((x) => x.aseg === aseg), abiertos = ctx.reclamos.filter((x) => x.aseg === aseg && x.estado !== 'pagado'), ml = d.mesLiq || mesAntes(hoy), nov = abiertos.find((x) => x.mes === ml), k = `com|${ml}`;
+    if (r?.porReclamar && !nov) l.push({ k, monto: r.porReclamar, t: `Comisiones de ${ml}: encontré ${colones(r.porReclamar)} de diferencia en ${enPolizas(r.filas)}.` });
+    else if (nov && (ORDEN[seguimiento(nov, hoy).nivel] <= 1 || s?.ks?.includes(k))) l.push({ k, t: `Mi reclamo de comisiones de ${ml} por ${colones(nov.monto)}, enviado el ${dicho(nov.fecha)}, sigue pendiente.` });
     for (const x of abiertos.filter((y) => y !== nov && ORDEN[seguimiento(y, hoy).nivel] <= 1)) l.push({ k: `rec|${x.id}`, t: `Mi reclamo de comisiones de ${x.mes} por ${colones(x.monto)}, enviado el ${dicho(x.fecha)}, sigue pendiente.` });
   }
   if (ctx.ver.tramites) for (const t of T.tramites) if (!t.listo && t.quien === 'La aseguradora' && ORDEN[t.nivel] <= 1 && asegDe(d, t) === aseg) l.push({ k: `tr|${t.id}`, t: `${t.n}${t.poliza ? ` (${t.poliza})` : ''}: el plazo de ley ${hoy > t.limite ? 'venció' : 'vence'} el ${dicho(t.limite)}.` });
@@ -1070,8 +1073,8 @@ function parteDelDia(d, hoy, ctx) {
   for (const a of atrasos.filter((y) => !y.t.startsWith('Expediente'))) pon('Cumplimiento', a.nivel, a.t, a.poliza ? 'Entréguela y anótelo en Cumplimiento.' : 'Se resuelve en Cumplimiento.', 'cumplimiento');
   if (exps.length) pon('Cumplimiento', exps[0].nivel, `${nDe(exps.length, 'expediente')} con documentos atrasados`, `Empiece por ${nom(exps[0].cliente)}, ${exps[0].poliza}.`, 'cumplimiento');
   if (ctx.ver.comisiones) {
-    const r = conciliarTodo(d), abiertos = ctx.reclamos.filter((x) => x.estado !== 'pagado'), ya = new Set(abiertos.filter((x) => x.mes === 'noviembre').map((x) => x.aseg)), falta = r.porAseg.filter((x) => x.porReclamar && !ya.has(x.aseg)), suma = falta.reduce((s, x) => s + x.porReclamar, 0);
-    if (suma) pon('Comisiones', 'naranja', `Le deben ${colones(suma)} de noviembre`, `${unidos(falta.map((x) => x.aseg))}. El reclamo ya está escrito.`, 'comisiones');
+    const r = conciliarTodo(d), abiertos = ctx.reclamos.filter((x) => x.estado !== 'pagado'), ml = d.mesLiq || mesAntes(hoy), ya = new Set(abiertos.filter((x) => x.mes === ml).map((x) => x.aseg)), falta = r.porAseg.filter((x) => x.porReclamar && !ya.has(x.aseg)), suma = falta.reduce((s, x) => s + x.porReclamar, 0);
+    if (suma) pon('Comisiones', 'naranja', `Le deben ${colones(suma)} de ${ml}`, `${unidos(falta.map((x) => x.aseg))}. El reclamo ya está escrito.`, 'comisiones');
     for (const x of abiertos) { const s = seguimiento(x, hoy); if (ORDEN[s.nivel] <= 1) pon('Comisiones', s.nivel, `Insista por ${colones(x.monto)} a ${x.aseg}`, `${s.texto}.`, 'comisiones'); }
   }
   const cola = porEscribir(d, hoy, ctx), deHoy = cola.filter((x) => x.vence <= hoy), mensajes = deHoy.filter((x) => x.paso !== 'llamada'), llamadas = deHoy.filter((x) => x.paso === 'llamada');
@@ -1129,8 +1132,8 @@ function notaDe(tab, d, hoy, ctx) {
     nota: () => ({ t: 'Cuente la llamada y le recuerdo el pendiente en la fecha que diga.' }),
     comisiones: () => {
       if (!ctx.ver.comisiones) return null;
-      const r = conciliarTodo(d), n = ctx.reclamos.filter((x) => x.estado !== 'pagado').length;
-      return { t: `${r.porReclamar ? `En noviembre le pagaron ${colones(r.porReclamar)} de menos.` : 'Noviembre cuadra.'}${n ? ` ${nDe(n, 'reclamo')} esperando respuesta.` : ''} En los próximos 12 meses se esperan ${colones(porMes(d.polizas, hoy).reduce((s, x) => s + x.comision, 0))} de comisión.` };
+      const r = conciliarTodo(d), n = ctx.reclamos.filter((x) => x.estado !== 'pagado').length, ml = d.mesLiq || mesAntes(hoy);
+      return { t: `${r.porReclamar ? `En ${ml} le pagaron ${colones(r.porReclamar)} de menos.` : `${ml[0].toUpperCase()}${ml.slice(1)} cuadra.`}${n ? ` ${nDe(n, 'reclamo')} esperando respuesta.` : ''} En los próximos 12 meses se esperan ${colones(porMes(d.polizas, hoy).reduce((s, x) => s + x.comision, 0))} de comisión.` };
     },
     reporte: () => { const m = porMes(d.polizas, hoy)[0]; return { t: `Este mes se esperan ${colones(m.prima)} en primas${ctx.ver.comisiones ? ` y ${colones(m.comision)} de comisión para usted` : ''}.` }; },
     cumplimiento: () => { const l = revisarCumplimiento(d, hoy).avisos.filter((a) => a.nivel === 'rojo'); return l.length ? { t: `${nDe(l.length, 'pendiente en rojo', 'pendientes en rojo')}. Primero: ${l[0].t}.` } : { t: 'Nada en rojo. Reviso licencia, formación, acreditaciones y expedientes cada vez que entra.' }; },
@@ -1153,7 +1156,12 @@ function notaCliente(c, d, hoy, ctx) {
 }
 
 // Datos ficticios. Cada registro lleva su tenant: 'ana' (varias aseguradoras), 'bernal' (una sola) o 'valle' (despacho con equipo).
-const HOY = '2026-12-22';
+
+// Las fechas de los ejemplos se escribieron como si fuera DIA_BASE; acomodar() las corre al día en que se usan.
+const DIA_BASE = '2026-12-22';
+// «Hoy»: en el navegador, la fecha del equipo; en las pruebas (sin pantalla), DIA_BASE.
+const diaDelEquipo = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const HOY = globalThis.document ? diaDelEquipo() : DIA_BASE;
 const cl = (tenant, id, n, permiso, contacto, tardios, desde, x = {}) => ({ tenant, id, n, permiso, contacto, tardios, desde, ...x });
 const po = (tenant, id, cliente, ramo, aseg, prima, frec, cobro, vence, tasa, x = {}) => ({ tenant, id, cliente, ramo, aseg, prima, frec, cobro, vence, tasa, ...x });
 const A = 'ana', V = 'valle', U = 'Aseguradora Uno', D = 'Aseguradora Dos', T = 'Aseguradora Tres', Q = 'Aseguradora Cuatro', B = 'bernal';
@@ -1245,8 +1253,8 @@ const DATOS = {
   ],
   // Reclamos de comisión anteriores, para mostrar el seguimiento.
   reclamos: [
-    { tenant: A, id: 'rc1', aseg: T, mes: 'setiembre', monto: 46080, fecha: '2026-10-20', estado: 'pagado', cierre: '2026-11-18' }, { tenant: A, id: 'rc2', aseg: U, mes: 'octubre', monto: 23400, fecha: '2026-12-08', estado: 'abierto' },
-    { tenant: V, id: 'rc3', aseg: D, mes: 'octubre', monto: 114000, fecha: '2026-11-25', estado: 'abierto' },
+    { tenant: A, id: 'rc1', aseg: T, mes: 'setiembre', atras: 3, monto: 46080, fecha: '2026-10-20', estado: 'pagado', cierre: '2026-11-18' }, { tenant: A, id: 'rc2', aseg: U, mes: 'octubre', atras: 2, monto: 23400, fecha: '2026-12-08', estado: 'abierto' },
+    { tenant: V, id: 'rc3', aseg: D, mes: 'octubre', atras: 2, monto: 114000, fecha: '2026-11-25', estado: 'abierto' },
   ],
   pagos: [
     { tenant: A, poliza: 'AU-1041', prima: 43000 }, { tenant: A, poliza: 'VI-3107', prima: 32000 }, { tenant: A, poliza: 'GM-5122', prima: 105000 },
@@ -1266,6 +1274,8 @@ const DATOS = {
     bernal: { cedula: '1-9999-0202', licencia: 'FICT-0202', verificada: '2026-05-11', formacion: '2025-12-05', firma: true, por: { [Q]: '2018-03-12' }, dias: { [Q]: 1 } },
     valle: { cedula: '3-101-999303', licencia: 'FICT-0303', verificada: '2026-11-20', formacion: '2026-09-15', firma: false, por: { [U]: '2016-04-05', [D]: '2016-04-05', [T]: '2018-08-22' }, dias: { [U]: 2, [D]: 2, [T]: 2 } },
   },
+  // Mes de la liquidación que está por revisar: el anterior al día de los ejemplos.
+  mesLiq: { ana: 'noviembre', bernal: 'noviembre', valle: 'noviembre' },
   // Cada aseguradora manda la liquidación en su propio formato.
   liquidacion: {
     ana: { [U]: 'Póliza;Comisión pagada\nAU-1041;4.300\nAU-1102;3.700\nFL-6001;96.000\nAU-9999;5.200', [D]: 'Fecha;Asegurado;Póliza;Prima;Comisión\n20/11/2026;Soda Ficticia El Mirador;IN-4033;145.000;17.400', [T]: 'VI-3107 | Vida | ₡5.760\nGM-5122 | Gastos médicos | ₡10.500\nVI-3155 | Vida | ₡6.840' },
@@ -1292,14 +1302,14 @@ DATOS.polizas = DATOS.polizas.map((p) => (PARTES[p.id] ? { ...p, partes: PARTES[
 // Expediente: toda póliza nace con sus documentos, salvo las que aquí se listan como incompletas.
 const FALTA = { 'RC-7020': ['copia', 'entrega'], 'AU-1115': ['revelacion'], 'VI-2005': ['previa', 'copia'], 'GM-8021': ['aseguradora'] };
 DATOS.polizas = DATOS.polizas.map((p) => { const emitida = p.emitida || `${+p.vence.slice(0, 4) - 1}${p.vence.slice(4)}`; return { ...p, emitida, exp: Object.fromEntries(['revelacion', 'previa', 'aseguradora', 'copia', 'entrega'].filter((x) => !FALTA[p.id]?.includes(x)).map((x) => [x, emitida])) }; });
-const POLIZA_EJEMPLO = `PÓLIZA N°: AU-1203
+let POLIZA_EJEMPLO = `PÓLIZA N°: AU-1203
 Aseguradora: Aseguradora Uno
 Ramo: Autos
 Asegurado: Natalia Ficticia Porras
 Cédula: 1-9999-0001
 Vigencia desde: 15/01/2027  hasta: 15/01/2028
 Prima total anual: ₡ 452.000`;
-const POLIZA_EMPRESA = `PÓLIZA N°: FL-6050
+let POLIZA_EMPRESA = `PÓLIZA N°: FL-6050
 Aseguradora: Aseguradora Uno
 Ramo: Flotilla
 Tomador: Distribuidora Ficticia El Roble S.A.
@@ -1317,7 +1327,7 @@ Vehículos:
 - Isuzu NPR 2020; FCT-301; 15.500.000
 - Hino 300 2022; FCT-302; 18.900.000
 - Toyota Hiace 2021; FCT-303; 13.200.000`;
-const LIQ_DIFICIL = `ASEGURADORA DOS
+let LIQ_DIFICIL = `ASEGURADORA DOS
 Estado de cuenta del intermediario, noviembre de 2026
 
 Le detallamos lo correspondiente al período:
@@ -1325,7 +1335,7 @@ Soda Ficticia El Mirador, contrato IN 4033, sobre una prima de 145.000 colones s
 Panadería Ficticia La Espiga S.A., contrato IN 4015, sobre una prima de 245.000 colones se le reconocen 14.700 colones.
 
 Total girado a su cuenta: 32.100 colones.`;
-const RENUEVA_ANTES = `Póliza: GM-5122
+let RENUEVA_ANTES = `Póliza: GM-5122
 Seguro: Gastos médicos
 Asegurada: Carmen Ficticia Mora
 Vigencia: 02/02/2026 al 02/02/2027
@@ -1336,7 +1346,7 @@ Suma asegurada: ₡100.000.000
 Maternidad: Incluida
 Medicinas fuera del hospital: Hasta ₡500.000 al año
 Atención en Estados Unidos: Solo emergencias`;
-const RENUEVA_AHORA = `Póliza: GM-5122
+let RENUEVA_AHORA = `Póliza: GM-5122
 Seguro: Gastos médicos
 Asegurada: Carmen Ficticia Mora
 Vigencia: 02/02/2027 al 02/02/2028
@@ -1372,13 +1382,30 @@ Usted eligió cancelar ciento trece mil colones cada trimestre, y el primer pago
 Quedamos a sus órdenes.`;
 
 const AGENTES = [];
+// Corre las fechas de los ejemplos para que queden, respecto del día «ancla», como estaban respecto de DIA_BASE:
+// lo que vencía en tres días sigue venciendo en tres días. No toca nada de lo que carga la persona.
+let acomodadoA = DIA_BASE;
+function acomodar(ancla) {
+  const dias = Math.round((Date.parse(ancla) - Date.parse(acomodadoA)) / 864e5); acomodadoA = ancla;
+  const iso = (t) => new Date(Date.parse(t) + dias * 864e5).toISOString().slice(0, 10);
+  // Fechas sueltas (2026-12-22) o dentro de un texto (22/12/2026). Las que no existen, como 31/02, se dejan: son errores a propósito.
+  const texto = (t) => (/^\d{4}-\d{2}-\d{2}$/.test(t) ? iso(t) : t.replace(/\b(\d{2})\/(\d{2})\/(\d{4})\b/g, (todo, d, m, a) => { const f = `${a}-${m}-${d}`, n = Date.parse(f); return n && new Date(n).toISOString().startsWith(f) ? iso(f).split('-').reverse().join('/') : todo; }));
+  const correr = (o) => { for (const [k, v] of Object.entries(o)) if (typeof v === 'string') o[k] = texto(v); else if (v && typeof v === 'object') correr(v); };
+  for (const x of [DATOS, HOJA_EJEMPLO, HOJA_PROSPECTOS]) correr(x);
+  POLIZA_EJEMPLO = texto(POLIZA_EJEMPLO); POLIZA_EMPRESA = texto(POLIZA_EMPRESA); RENUEVA_ANTES = texto(RENUEVA_ANTES); RENUEVA_AHORA = texto(RENUEVA_AHORA);
+  // Los nombres de mes: la liquidación por revisar es la del mes anterior.
+  const mes = mesAntes(ancla), anio = new Date(Date.parse(`${ancla.slice(0, 7)}-01`) - 864e5).getUTCFullYear();
+  LIQ_DIFICIL = LIQ_DIFICIL.replace(/[a-z]+ de \d{4}/, `${mes} de ${anio}`);
+  for (const r of DATOS.reclamos) r.mes = mesAntes(ancla, r.atras);
+  DATOS.mesLiq = { ana: mes, bernal: mes, valle: mes };
+}
 
 const SEM = { verde: 'var(--s-verde)', amarillo: 'var(--s-amarillo)', naranja: 'var(--s-naranja)', rojo: 'var(--s-rojo)' };
 const NOMBRE_NIV = { rojo: 'Rojo', naranja: 'Naranja', amarillo: 'Amarillo', verde: 'Verde' };
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'setiembre', 'octubre', 'noviembre', 'diciembre'];
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const col = (n) => { const v = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return n < 0 ? `<span class="mono neg">−₡${v}</span>` : `<span class="mono">₡${v}</span>`; };
-const fecha = (iso) => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return `${d} de ${MESES[m - 1]}${y !== 2027 ? ' de ' + y : ''}`; };
+const fecha = (iso) => { if (!iso) return ''; const [y, m, d] = iso.slice(0, 10).split('-').map(Number); const falta = entre(HOY, iso.slice(0, 10)); return `${d} de ${MESES[m - 1]}${falta > -60 && falta < 300 ? '' : ' de ' + y}`; };
 const dot = (n) => `<span class="dot" style="background:${SEM[n] || 'var(--linea)'}" aria-hidden="true"></span>`;
 const sem = (n) => `<span class="sem">${dot(n)}${NOMBRE_NIV[n] || n}</span>`;
 function aviso(texto) {
@@ -1715,7 +1742,9 @@ async function prepararDictado() {
   const caja = () => $('f-dicho'); dictado.onPartial(({ text }) => { parcial = text; const p = $('parcial'); if (p) p.textContent = text; }); dictado.onFinal(({ text }) => { parcial = ''; st.campos.dicho = `${campo('dicho')} ${text}`.trim(); guardar(); if (caja()) caja().value = st.campos.dicho; const p = $('parcial'); if (p) p.textContent = ''; });
   dictado.onState(({ state }) => { oyendo = state !== 'idle'; const b = $('mic'); if (b) { b.setAttribute('aria-pressed', String(oyendo)); b.querySelector('span').textContent = oyendo ? 'Terminar' : 'Dictar'; } }); if (st.tab[yo()] === 'nota') ir(true);
 }
-const NOTA_EJ = 'Hablé con Diego Ficticio Araya, está molesto porque la prima del carro le subió doce por ciento. Quedé en mandarle el detalle de las coberturas el lunes 28 y en revisar si le sirve un deducible más alto.';
+// El lunes que viene, para que la nota de ejemplo hable de una fecha por delante.
+const proximoLunes = [1, 2, 3, 4, 5, 6, 7].map((n) => masDias(HOY, n)).find((x) => diaSemana(x) === 'lunes');
+const NOTA_EJ = `Hablé con Diego Ficticio Araya, está molesto porque la prima del carro le subió doce por ciento. Quedé en mandarle el detalle de las coberturas el lunes ${+proximoLunes.slice(8)} y en revisar si le sirve un deducible más alto.`;
 const personas = (d) => [...d.clientes, ...d.bajas, ...d.prospectos];
 function nota(cont, d) {
   const n = st.nota;
@@ -1733,7 +1762,7 @@ function notaReglas(t, d) { const A = anonimizador(personas(d)), c = A.ocultarPr
 
 // ── Seguimiento de comisiones ──
 const misRec = () => st.reclamos.filter((x) => x.tenant === yo());
-const textoReclamo = (r) => `Buenas, estimados de ${r.aseg}. Les escribe ${agente()}. Al revisar la liquidación de comisiones de noviembre encontré estas diferencias:\n\n${r.filas.filter((f) => f.estado === 'falta' || f.estado === 'menos').map((f) => `- Póliza ${f.poliza}: corresponden ${colones(f.esperada)} y se pagaron ${colones(f.pagada)}`).join('\n')}\n\nLa diferencia suma ${colones(r.porReclamar)}. ¿Me ayudan a revisarla para incluirla en el próximo pago? Muchas gracias.`;
+const textoReclamo = (r) => `Buenas, estimados de ${r.aseg}. Les escribe ${agente()}. Al revisar la liquidación de comisiones de ${mios().mesLiq} encontré estas diferencias:\n\n${r.filas.filter((f) => f.estado === 'falta' || f.estado === 'menos').map((f) => `- Póliza ${f.poliza}: corresponden ${colones(f.esperada)} y se pagaron ${colones(f.pagada)}`).join('\n')}\n\nLa diferencia suma ${colones(r.porReclamar)}. ¿Me ayudan a revisarla para incluirla en el próximo pago? Muchas gracias.`;
 function seguirCom() {
   const l = misRec().slice().sort((a, b) => (a.estado === 'pagado') - (b.estado === 'pagado') || a.fecha.localeCompare(b.fecha)); if (!l.length) return '';
   return `<section class="caja"><h3>Reclamos en seguimiento</h3><p class="sub">Ha recuperado ${col(recuperado(l))} reclamando.</p>${l.map((r) => { const s = seguimiento(r, HOY); return `<div class="hall">${dot(s.nivel)}<div><b>${esc(r.aseg)}, ${esc(r.mes)}</b><p>${s.texto}.</p>${r.estado === 'pagado' ? '' : `<div class="bt">${boton('cobrado', r.id, 'Ya me la pagaron', '')}${boton('insistir', r.id, 'Copiar recordatorio')}</div>`}</div><b class="m">${col(r.monto)}</b></div>`; }).join('')}</section>`;
@@ -1782,7 +1811,7 @@ const ACC2 = {
   notaej: () => { st.campos.dicho = NOTA_EJ; }, ordenanota: () => { const t = campo('dicho').trim(), d = mios(), A = gente(d); if (!t) { aviso('Dicte o escriba la nota'); return false; } const pon = (v) => { const i = v.codigo ? +v.codigo.slice(2, -1) - 1 : -1; st.nota = { ...v, cliente: d.clientes[i]?.id || '', resumen: A.mostrar(v.resumen), pendiente: v.pendiente ? A.mostrar(v.pendiente) : '' }; }; if (!iaPara('nota')) { pon(notaReglas(t, d)); return; } conIA(btn('ordenanota'), 'nota', { nota: A.ocultarPregunta(t).slice(0, 4000), hoy: HOY }, (r) => pon(validarNota(r))); return false; },
   guardanota: () => { const n = st.nota; if (!n.cliente) { aviso('Elija el cliente'); return false; } if (n.tipo === 'siniestro') { const f = n.fecha && n.fecha <= HOY ? n.fecha : HOY; st.tramites.push({ tenant: yo(), id: 'nt' + Date.now(), cliente: n.cliente, tipo: 'siniestro', desde: f, nota: n.resumen.slice(0, 160) || 'Siniestro' }); } st.notas.push({ r: yo(), id: 'no' + Date.now(), cliente: n.cliente, h: HOY, resumen: n.resumen, pendiente: n.pendiente || '', fecha: n.tipo === 'siniestro' ? '' : n.fecha || '' }); if (n.tipo !== 'pendiente') st.contacto[n.cliente] = HOY; anota(`guardó una nota de ${nombreDe(n.cliente)}`); st.nota = null; st.campos.dicho = ''; aviso(n.tipo === 'siniestro' ? 'Siniestro abierto en Siniestros y trámites' : 'Nota guardada en la ficha del cliente'); }, listopend: (id) => { st.notas = st.notas.map((x) => (x.id === id ? { ...x, listo: 1 } : x)); },
   leeliq: () => { elegir(TODO, async (f) => { const r = await leerArchivo(f); await leerLiq(r); }); return false; }, liqejemplo: () => { st.campos.asegsel = 'Aseguradora Dos'; leerLiq({ texto: LIQ_DIFICIL }, true); return false; },
-  reclamo: () => { const d = mios(), r = conciliarTodo(d).porAseg.find((x) => x.aseg === asegSel(d)); copiar(textoReclamo(r), 'Reclamo copiado: ya quedó en seguimiento'); st.reclamos = [...st.reclamos.filter((x) => !(x.tenant === yo() && x.aseg === r.aseg && x.mes === 'noviembre' && x.estado !== 'pagado')), { tenant: yo(), id: 'rc' + Date.now(), aseg: r.aseg, mes: 'noviembre', monto: r.porReclamar, fecha: HOY, estado: 'abierto' }]; anota(`reclamó ${colones(r.porReclamar)} a ${r.aseg}`); },
+  reclamo: () => { const d = mios(), r = conciliarTodo(d).porAseg.find((x) => x.aseg === asegSel(d)); copiar(textoReclamo(r), 'Reclamo copiado: ya quedó en seguimiento'); st.reclamos = [...st.reclamos.filter((x) => !(x.tenant === yo() && x.aseg === r.aseg && x.mes === mios().mesLiq && x.estado !== 'pagado')), { tenant: yo(), id: 'rc' + Date.now(), aseg: r.aseg, mes: mios().mesLiq, monto: r.porReclamar, fecha: HOY, estado: 'abierto' }]; anota(`reclamó ${colones(r.porReclamar)} a ${r.aseg}`); },
   insistir: (id) => { const r = st.reclamos.find((x) => x.id === id); copiar(`Buenas, estimados de ${r.aseg}. Les escribe ${agente()}. El ${dicho(r.fecha)} les reporté una diferencia de ${colones(r.monto)} en mis comisiones de ${r.mes} y todavía no tengo respuesta. ¿Me indican en qué fecha queda incluida en el pago? Muchas gracias.`, 'Recordatorio copiado'); st.reclamos = st.reclamos.map((x) => (x.id === id ? { ...x, insistido: HOY } : x)); anota(`insistió a ${r.aseg} por ${colones(r.monto)}`); },
   cobrado: (id) => { st.reclamos = st.reclamos.map((x) => (x.id === id ? { ...x, estado: 'pagado', cierre: HOY } : x)); const r = st.reclamos.find((x) => x.id === id); anota(`recuperó ${colones(r.monto)} de ${r.aseg}`); aviso(`Recuperó ${colones(r.monto)}`); },
   estado: (id) => { const d = mios(), c = d.clientes.find((x) => x.id === id); copiar(`Buenas, ${c.empresa ? c.n : c.n.split(' ')[0]}. Le escribe ${agente()}, su agente de seguros. Este es el resumen de sus pólizas:\n\n${d.polizas.filter((p) => p.cliente === id).map((p) => `- ${p.ramo} con ${p.aseg}, póliza ${p.id}${activas(p).length > 1 ? ` (${cuantas(p)})` : ''}: vence el ${dicho(p.vence)} de ${p.vence.slice(0, 4)}${p.cobro ? `; próxima cuota, ${colones(cuota(p))} el ${dicho(p.cobro)}` : ''}.`).join('\n')}\n\nSi algo cambió o tiene una consulta, con gusto le ayudo.`, 'Resumen copiado'); return false; },
@@ -1806,9 +1835,17 @@ for (const [t, x] of Object.entries(CLIENTE?.accesos || {})) {
 }
 
 // ───────── Estado ─────────
-const INICIO = () => ({ rol: 'agente', quien: 'ana', representa: {}, asegs: {}, acredita: {}, exp: {}, primas: [], tramites: [], bitacora: [], tab: {}, paquete: { ana: ACCESOS.ana.paquete, bernal: ACCESOS.bernal.paquete, valle: 'despacho' }, plus: { ana: [], bernal: [], valle: [] }, hechos: {}, permisos: {}, contacto: {}, etapa: {}, clientes: [], polizas: [], campos: {}, chat: [], usosIA: {}, guiones: {}, leida: null, corrige: {}, usuario: 0, arma: { paquete: 'profesional', plus: [], usuarios: 0 }, mezcla: null, reclamos: DATOS.reclamos.map((x) => ({ ...x })), reglas: {}, enviados: {}, envios: [], casos: {}, caso: '', notas: [], nota: null, revision: {}, comparada: null, lecliq: null, cambios: {}, cambiosCli: {}, ganados: {}, form: null, ed: null, ftab: null, kyc: {}, bajas: {}, baja: '', misPros: [], carga: {}, fuera: {}, borrados: {}, borra: '', segui: {}, sec: {}, segCli: {}, segAseg: {}, secLog: [], cad: { ...CADENCIA }, mailAseg: {}, vetados: {} });
+const CLAVE = CLIENTE?.clave || 'cartera-seguros-2';
+const leido = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { return {}; } };
+// Los ejemplos siguen a la fecha de hoy. Desde que se anota algo se quedan quietos, para que los plazos corran como en la vida real.
+const enUso = (g) => ['bitacora', 'clientes', 'polizas', 'misPros', 'tramites', 'primas', 'envios'].some((k) => g[k]?.length) || ['sec', 'segCli', 'segAseg', 'hechos', 'permisos', 'contacto', 'etapa', 'enviados', 'vetados', 'exp'].some((k) => Object.keys(g[k] || {}).length);
+const previa = leido();
+let ancla = enUso(previa) && !Number.isNaN(Date.parse(previa.ancla)) ? previa.ancla : HOY;
+acomodar(ancla);
+const rotuloHoy = `HOY ${+HOY.slice(8)} ${dicho(HOY).split(' ')[2].slice(0, 3).toUpperCase()}`, hoyLargo = `${dicho(HOY)} de ${HOY.slice(0, 4)}`;
+const INICIO = () => ({ ancla, rol: 'agente', quien: 'ana', representa: {}, asegs: {}, acredita: {}, exp: {}, primas: [], tramites: [], bitacora: [], tab: {}, paquete: { ana: ACCESOS.ana.paquete, bernal: ACCESOS.bernal.paquete, valle: 'despacho' }, plus: { ana: [], bernal: [], valle: [] }, hechos: {}, permisos: {}, contacto: {}, etapa: {}, clientes: [], polizas: [], campos: {}, chat: [], usosIA: {}, guiones: {}, leida: null, corrige: {}, usuario: 0, arma: { paquete: 'profesional', plus: [], usuarios: 0 }, mezcla: null, reclamos: DATOS.reclamos.map((x) => ({ ...x })), reglas: {}, enviados: {}, envios: [], casos: {}, caso: '', notas: [], nota: null, revision: {}, comparada: null, lecliq: null, cambios: {}, cambiosCli: {}, ganados: {}, form: null, ed: null, ftab: null, kyc: {}, bajas: {}, baja: '', misPros: [], carga: {}, fuera: {}, borrados: {}, borra: '', segui: {}, sec: {}, segCli: {}, segAseg: {}, secLog: [], cad: { ...CADENCIA }, mailAseg: {}, vetados: {} });
 let st = INICIO();
-const CLAVE = CLIENTE?.clave || 'cartera-seguros-2', vista = document.getElementById('vista'), $ = (id) => document.getElementById(id);
+const vista = document.getElementById('vista'), $ = (id) => document.getElementById(id);
 const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(st)); } catch {} };
 const yo = () => (st.rol === 'despacho' ? 'valle' : st.quien), paqueteDe = () => st.paquete[yo()], puede = (f) => tiene(f, paqueteDe(), st.plus[yo()]);
 // Con centavos solo cuando los hay (el pago anual los tiene).
@@ -1867,7 +1904,7 @@ const AYUDA = { asistente: 'Lo que pasa en su cartera y lo que hay que escribir 
 function cartera() {
   const tab = st.tab[yo()] || 'hoy', p = paqueteDe(), t = TABS.find((x) => x.id === tab), d = mios(), m = miembro();
   const extra = st.plus[yo()], nom = agente().split(' ')[0];
-  vista.innerHTML = `<div class="cab"><div><h1>${tab === 'hoy' ? `Buenos días, ${esc(nom)}` : t.n}</h1><p>${tab === 'hoy' ? 'Martes 22 de diciembre. ' : AYUDA[tab] ? AYUDA[tab] + ' ' : ''}${st.rol === 'despacho' ? `Agencia Ficticia del Valle, ${m.rol}.` : tab === 'hoy' ? `Agente ${tipoAgente(d.representa)}.` : ''}${extra.length ? ` Con ${extra.map((x) => `${PLUS.find((y) => y.id === x).n} ${boton('sinplus', x, 'Quitar')}`).join(' ')}` : ''}</p></div>${['hoy', 'clientes'].includes(tab) ? `<div class="acciones">${boton('nuevapol', '', '+ Agregar póliza', '')}</div>` : ''}</div>${tiraAsis(avisoPantalla(tab, t, d, m))}<div class="panel" id="contenido"></div>`;
+  vista.innerHTML = `<div class="cab"><div><h1>${tab === 'hoy' ? `Buenos días, ${esc(nom)}` : t.n}</h1><p>${tab === 'hoy' ? `${May(diaSemana(HOY))} ${dicho(HOY)}. ` : AYUDA[tab] ? AYUDA[tab] + ' ' : ''}${st.rol === 'despacho' ? `Agencia Ficticia del Valle, ${m.rol}.` : tab === 'hoy' ? `Agente ${tipoAgente(d.representa)}.` : ''}${extra.length ? ` Con ${extra.map((x) => `${PLUS.find((y) => y.id === x).n} ${boton('sinplus', x, 'Quitar')}`).join(' ')}` : ''}</p></div>${['hoy', 'clientes'].includes(tab) ? `<div class="acciones">${boton('nuevapol', '', '+ Agregar póliza', '')}</div>` : ''}</div>${tiraAsis(avisoPantalla(tab, t, d, m))}<div class="panel" id="contenido"></div>`;
   const cont = $('contenido');
   if (!puede(t.f)) cont.innerHTML = bloqueo(t.n, t.f, QUE[tab]) + (tab === 'prospectos' ? cajaExclientes(d) : '');
   else if (m && m.rol !== 'titular' && ['aseguradoras', 'comisiones', 'reporte', 'equipo', 'importar'].includes(tab)) cont.innerHTML = `<div class="bloqueo"><h2>Solo lo ve el titular</h2><p>${esc(m.n)} entró como ${m.rol}. Importar, aseguradoras, comisiones, reporte y equipo son del titular del despacho.</p></div>`;
@@ -1893,7 +1930,7 @@ function hoy(cont, d) {
   for (const p of sinAvisar(d.polizas).slice(0, 2)) { const q = porAvisar(p); cola.push(['c-' + p.cliente, 'CAMBIOS', `Avisar cambios a ${esc(p.aseg)}`, `${esc(C(p.cliente).n)}, ${esc(p.id)}: ${[q.altas.length ? `incluir ${q.altas.length}` : '', q.bajas.length ? `excluir ${q.bajas.length}` : ''].filter(Boolean).join(' y ')}`]); }
   const sinP = d.clientes.filter((c) => !c.permiso).length; if (sinP) cola.push(['clientes', 'PERMISO', `Pedir permiso a ${pl(sinP, 'cliente')}`, 'Sin ese permiso no se les puede ofrecer otro seguro']);
   const nom = { cobro: ['Cobros', 'por cobrar'], renovacion: ['Renovaciones', 'por renovar'] };
-  const verCom = puede('comisiones') && esTitular(), CC = verCom ? conciliarTodo(d) : null, enRec = new Set(st.reclamos.filter((x) => x.tenant === yo() && x.mes === 'noviembre').map((x) => x.aseg)), porR = verCom ? CC.porAseg.filter((x) => x.porReclamar && !enRec.has(x.aseg)) : [], sumR = porR.reduce((s, x) => s + x.porReclamar, 0), pend = misPend(d);
+  const verCom = puede('comisiones') && esTitular(), CC = verCom ? conciliarTodo(d) : null, enRec = new Set(st.reclamos.filter((x) => x.tenant === yo() && x.mes === d.mesLiq).map((x) => x.aseg)), porR = verCom ? CC.porAseg.filter((x) => x.porReclamar && !enRec.has(x.aseg)) : [], sumR = porR.reduce((s, x) => s + x.porReclamar, 0), pend = misPend(d);
   const lin = porR.flatMap((x) => x.filas.filter((f) => f.estado === 'falta' || f.estado === 'menos').map((f) => [`${esc(C(P(f.poliza).cliente).n)}`, `${esc(x.aseg)}, ${esc(f.poliza)}`, f.esperada - f.pagada])).sort((a, b) => b[2] - a[2]).slice(0, 4);
   const M = porMes(d.polizas, HOY), totC = M.reduce((s, x) => s + x.comision, 0);
   const gComision = esTitular() ? `<section class="tarj" aria-labelledby="h-c"><div class="tt"><h2 id="h-c">Comisiones por venir</h2><span class="et">Próximos 12 meses</span></div>
@@ -1904,12 +1941,12 @@ function hoy(cont, d) {
     <div class="tt"><h2 id="h-j">Primas en juego este mes</h2><div class="seg" role="group" aria-label="Qué muestra el gráfico">${Object.entries(nom).map(([k, n]) => `<button data-acc="metrica" data-id="${k}" aria-pressed="${metrica === k}">${n[0]}</button>`).join('')}</div></div>
     <div class="heroe"><div><div class="grande">${col(T.enJuego)}</div><p style="color:var(--suave);font-size:13.5px;margin:10px 0 0">Cobros atrasados y lo que se cobra o renueva en los próximos 30 días.</p>
       <div class="datos"><div>Atrasado hoy<b>${col(T.atrasado)}</b></div>${esTitular() ? `<div>Su comisión en juego<b>${col(T.comisionEnJuego)}</b></div>` : ''}<div>Clientes en rojo<b>${Object.values(T.nivel).filter((n) => n === 'rojo').length} de ${d.clientes.length}</b></div></div><div class="bt">${boton('tab', 'cobros', 'Ver cobros')}</div></div>
-      <div class="graf"><div class="tt" style="margin:2px 4px 0"><span class="ley"><span class="et"><span class="dot" style="background:var(--marino)"></span> atrasado</span><span class="et"><span class="dot" style="background:light-dark(#c7d1ec,#2c3f7d)"></span> ${nom[metrica][1]}</span></span></div><svg id="barras" role="img" aria-label="${nom[metrica][0]} por día, del 3 de diciembre al 21 de enero"></svg></div></div>
+      <div class="graf"><div class="tt" style="margin:2px 4px 0"><span class="ley"><span class="et"><span class="dot" style="background:var(--marino)"></span> atrasado</span><span class="et"><span class="dot" style="background:light-dark(#c7d1ec,#2c3f7d)"></span> ${nom[metrica][1]}</span></span></div><svg id="barras" role="img" aria-label="${nom[metrica][0]} por día, del ${dicho(masDias(HOY, -19))} al ${dicho(masDias(HOY, 30))}"></svg></div></div>
   </section>`;
   cont.innerHTML = `
   ${gComision}
   ${gPrimas}
-  ${sumR ? `<section class="principal inicio"><div><h2>Le deben en comisiones de noviembre</h2><div class="gran">${colones(sumR)}</div>${esTitular() ? `<p class="comision">Su comisión en juego: ${col(T.comisionEnJuego)}</p>` : ''}<p>${pl(porR.length, 'aseguradora')} ${porR.length === 1 ? 'pagó' : 'pagaron'} de menos. El reclamo se escribe solo.</p><div class="bt">${boton('tab', 'comisiones', 'Reclamar lo que me deben', 'claro')}</div></div>
+  ${sumR ? `<section class="principal inicio"><div><h2>Le deben en comisiones de ${d.mesLiq}</h2><div class="gran">${colones(sumR)}</div>${esTitular() ? `<p class="comision">Su comisión en juego: ${col(T.comisionEnJuego)}</p>` : ''}<p>${pl(porR.length, 'aseguradora')} ${porR.length === 1 ? 'pagó' : 'pagaron'} de menos. El reclamo se escribe solo.</p><div class="bt">${boton('tab', 'comisiones', 'Reclamar lo que me deben', 'claro')}</div></div>
     <ul>${lin.map(([a, b, c]) => `<li><span>${a}<small>${b}</small></span><b>${colones(c)}</b></li>`).join('')}</ul></section>` : ''}
   <div class="cifras cuatro"><button data-acc="tab" data-id="cobros"><b>${T.nAtrasados}</b><span>cobros atrasados</span></button><button data-acc="tab" data-id="vencimientos"><b>${T.renovar30}</b><span>${T.renovar30 === 1 ? 'renovación' : 'renovaciones'} en 30 días</span></button><button data-acc="tab" data-id="cumplimiento"><b>${K.total ? Math.round(K.completos / K.total * 100) : 100} %</b><span>expedientes completos</span></button><button data-acc="tab" data-id="asistente"><b>${hoyE.length}</b><span>mensajes y llamadas de hoy</span></button></div>
   ${bloqueVence(d)}
@@ -1918,9 +1955,9 @@ function hoy(cont, d) {
       ${[urg.slice(0, 6), urg.slice(6)].map((l, i) => { const h = l.map((a) => `<div class="fila" data-ir="c-${a.cliente}" role="link" tabindex="0">${dot(a.nivel)}<div><b>${esc(C(a.cliente).n)}</b><small>${a.clase ? esc(a.n) : `${a.tipo === 'cobro' ? 'Cobro' : 'Renovación'} · ${esc(P(a.poliza).ramo)} · ${col(a.monto)}`}</small></div><span class="estado">${esc(a.texto)}</span></div>`).join(''); return i ? (h ? `<details class="mas"><summary>Ver ${l.length} más</summary>${h}</details>` : '') : h || vacio('Todo al día. No hay nada urgente.'); }).join('')}</section>
     <section class="tarj"><div class="tt"><h2>Para decidir <span class="cuenta">${cola.length}</span></h2></div><div class="cola">${cola.map(([t, c, a, b]) => `<button class="item" ${t.startsWith('c-') ? `data-ir="${esc(t)}"` : `data-acc="tab" data-id="${t}"`}><b>${a}</b><p>${b}</p></button>`).join('') || vacio('Nada pendiente de decidir.')}</div></section></div>
   ${pend.length ? `<section class="caja"><h3>Quedó de hacer</h3>${pend.map(tarjetaPend(d)).join('')}</section>` : ''}`;
-  const dias = Array.from({ length: 50 }, (_, i) => masDias('2026-12-03', i));
+  const dias = Array.from({ length: 50 }, (_, i) => masDias(HOY, i - 19));
   const cols = dias.map((x) => ({ d: x, v: T.avisos.filter((a) => a.fecha === x && !(a.tipo === 'renovacion' && a.nivel === 'verde') && a.tipo === metrica).reduce((s, a) => s + a.monto, 0), fut: x >= HOY }));
-  puntos($('barras'), cols, { hoy: 18.5, hoyTexto: 'HOY 22 DIC', marca: 10, alto: 290 });
+  puntos($('barras'), cols, { hoy: 18.5, hoyTexto: rotuloHoy, marca: 10, alto: 290 });
   if ($('g-com')) pintarMes($('g-com'), M, 'comision');
 }
 
@@ -2112,7 +2149,7 @@ const ACC5 = {
     let s; anotaSec(x, `envió ${x.paso === 'correo' ? 'el mensaje' : 'el recordatorio'} a ${x.nombre}`, (k, nuevos) => {
       s = marcaSec(x, k, { [x.paso]: HOY });
       if (x.tipo === 'cliente') st.contacto[k] = HOY;
-      else if (x.tipo === 'aseguradora') for (const i of x.items.filter((y) => y.monto)) { const rid = `rc${Date.now()}`; nuevos.push(rid); st.reclamos = [...st.reclamos, { tenant: yo(), id: rid, aseg: x.clave, mes: 'noviembre', monto: i.monto, fecha: HOY, estado: 'abierto' }]; }
+      else if (x.tipo === 'aseguradora') for (const i of x.items.filter((y) => y.monto)) { const rid = `rc${Date.now()}`; nuevos.push(rid); st.reclamos = [...st.reclamos, { tenant: yo(), id: rid, aseg: x.clave, mes: mios().mesLiq, monto: i.monto, fecha: HOY, estado: 'abierto' }]; }
       else tocaProspecto(k, x.paso === 'correo' ? 'Le escribí' : 'Le envié el recordatorio');
     });
     aviso(`Anotado.${luegoSec(s)}`);
@@ -2176,8 +2213,8 @@ function cumplir(cont, d) {
   cont.querySelectorAll('[data-acr]').forEach((x) => x.addEventListener('change', () => { pon(x.dataset.acr, x.dataset.acr === 'firma' ? !!x.value : x.value.trim()); ir(true); $(x.id)?.focus({ preventScroll: true }); }));
   cont.querySelectorAll('[data-dias]').forEach((x) => x.addEventListener('change', () => { pon('dias', { ...a.dias, [x.dataset.dias]: Math.max(0, Math.min(60, Math.round(+x.value) || 0)) }); ir(true); $(x.id)?.focus({ preventScroll: true }); }));
 }
-function anota(t) { const h = new Date(); st.bitacora = [...st.bitacora, { r: yo(), q: agente(), t, h: `22/12/2026 ${String(h.getHours()).padStart(2, '0')}:${String(h.getMinutes()).padStart(2, '0')}` }].slice(-200); }
-function informe(d) { const K = revisarCumplimiento(d, HOY), a = d.acredita; return `Informe de cumplimiento, 22 de diciembre de 2026\n${st.rol === 'despacho' ? 'Agencia Ficticia del Valle' : agente()}\nLicencia SUGESE: ${a.licencia || 'sin registrar'}, revisada ${a.verificada ? `el ${dicho(a.verificada)} de ${a.verificada.slice(0, 4)}` : 'nunca'}\nTipo de agente: ${tipoAgente(d.representa)}\n\nExpedientes completos: ${K.completos} de ${K.total}\n\nPendientes:\n${K.avisos.map((x) => `- [${NOMBRE_NIV[x.nivel]}] ${x.t}.`).join('\n') || '- Ninguno.'}`; }
+function anota(t) { const h = new Date(); st.bitacora = [...st.bitacora, { r: yo(), q: agente(), t, h: `${HOY.split('-').reverse().join('/')} ${String(h.getHours()).padStart(2, '0')}:${String(h.getMinutes()).padStart(2, '0')}` }].slice(-200); }
+function informe(d) { const K = revisarCumplimiento(d, HOY), a = d.acredita; return `Informe de cumplimiento, ${hoyLargo}\n${st.rol === 'despacho' ? 'Agencia Ficticia del Valle' : agente()}\nLicencia SUGESE: ${a.licencia || 'sin registrar'}, revisada ${a.verificada ? `el ${dicho(a.verificada)} de ${a.verificada.slice(0, 4)}` : 'nunca'}\nTipo de agente: ${tipoAgente(d.representa)}\n\nExpedientes completos: ${K.completos} de ${K.total}\n\nPendientes:\n${K.avisos.map((x) => `- [${NOMBRE_NIV[x.nivel]}] ${x.t}.`).join('\n') || '- Ninguno.'}`; }
 
 // ── Aseguradoras ──
 const misAseg = (d) => [...new Set([...aseguradorasDe(d), ...(st.asegs[yo()] || [])])].sort();
@@ -2240,18 +2277,18 @@ const asegSel = (d) => { const l = aseguradorasDe(d), s = campo('asegsel'); if (
 function comisiones(cont, d) {
   st.campos.asegsel = asegSel(d);
   const L = st.lecliq?.aseg === asegSel(d) ? st.lecliq : null;
-  cont.innerHTML = `<section class="caja" id="sal"></section><div id="seg" class="panel"></div><section class="caja"><h3>Liquidación de ${esc(asegSel(d))}, noviembre ${chipIA()}</h3><p class="sub">Suba lo que le mandó la aseguradora, en Excel, PDF o foto, o péguelo abajo. Si trae columnas lo leen las reglas; si no, lo lee la IA.</p><div class="bt">${boton('leeliq', '', 'Subir liquidación', '')}${yo() === 'ana' && !CLIENTE && iaPara('liquidacion') ? boton('liqejemplo', '', 'Probar con una difícil') : ''}</div>
+  cont.innerHTML = `<section class="caja" id="sal"></section><div id="seg" class="panel"></div><section class="caja"><h3>Liquidación de ${esc(asegSel(d))}, ${d.mesLiq} ${chipIA()}</h3><p class="sub">Suba lo que le mandó la aseguradora, en Excel, PDF o foto, o péguelo abajo. Si trae columnas lo leen las reglas; si no, lo lee la IA.</p><div class="bt">${boton('leeliq', '', 'Subir liquidación', '')}${yo() === 'ana' && !CLIENTE && iaPara('liquidacion') ? boton('liqejemplo', '', 'Probar con una difícil') : ''}</div>
     ${L ? `<div class="revision">${dot(L.cuadra === false ? 'rojo' : L.cuadra ? 'verde' : 'amarillo')}<div><b>La IA leyó ${pl(L.n, 'pago')}</b><p>${L.cuadra ? `Suman ${colones(L.suma)}, igual que el total del documento.` : L.cuadra === false ? `Suman ${colones(L.suma)} y el documento dice ${colones(L.total)}: revise línea por línea antes de reclamar.` : `Suman ${colones(L.suma)}. El documento no trae total: compárelo a mano.`}${L.dice && L.dice.toLowerCase() !== L.aseg.toLowerCase() ? ` El documento menciona a ${esc(L.dice)}.` : ''}${L.cortado ? ' Solo se leyeron las primeras 4 páginas.' : ''}</p></div></div>` : ''}
     <textarea id="f-liq" data-campo="${esc(`liq-${yo()}-${asegSel(d)}`)}" aria-label="Liquidación de comisiones" spellcheck="false" style="margin-top:10px">${esc(d.liquidacion[asegSel(d)] || '')}</textarea>${pieIA()}</section>`;
   pintarCom(d);
 }
 function pintarCom(d = mios()) {
   const T = conciliarTodo(d), sel = asegSel(d), r = T.porAseg.find((x) => x.aseg === sel) || { filas: [], errores: [], porReclamar: 0, esperada: 0, pagada: 0 }, N = (id) => [...d.clientes, ...d.bajas].find((c) => c.id === todas(d).find((p) => p.id === id)?.cliente)?.n || 'Póliza que usted no tiene registrada';
-  const rec = misRec().find((x) => x.aseg === sel && x.mes === 'noviembre' && x.estado !== 'pagado'); $('seg').innerHTML = seguirCom();
-  $('sal').innerHTML = `<h3>Le deben <span style="color:var(--verde)">${col(T.porReclamar)}</span> de noviembre</h3><p class="sub">Debían entrar ${col(T.esperada)} y llegaron ${col(T.pagada)}, sumando ${pl(aseguradorasDe(d).length, 'aseguradora')}.</p><div class="filtros" role="group" aria-label="Aseguradora">${aseguradorasDe(d).map((a) => { const x = T.porAseg.find((y) => y.aseg === a); return `<button data-acc="asegsel" data-id="${esc(a)}" aria-pressed="${a === sel}">${esc(a)}: ${x?.porReclamar ? 'debe ' + colones(x.porReclamar) : x ? 'completa' : 'sin pagos'}</button>`; }).join('')}</div>${r.filas.length ? '' : vacio('No hubo pagos de esta aseguradora en noviembre.')}<table class="stack" ${r.filas.length ? '' : 'hidden'}><thead><tr><th>Estado</th><th>Póliza</th><th class="n">Esperada</th><th class="n">Pagada</th></tr></thead><tbody>${r.filas.map((f) => `<tr><td><span class="chip ${ESTC[f.estado][1]}">${ESTC[f.estado][0]}</span></td><td><b>${esc(f.poliza)}</b><br>${esc(N(f.poliza))}</td><td class="n">${col(f.esperada)}</td><td class="n">${col(f.pagada)}</td></tr>`).join('')}</tbody></table>${r.errores.length ? `<p class="nota">No se pudo leer: ${r.errores.map(esc).join(' | ')}</p>` : ''}${r.porReclamar ? `<div class="bt">${boton('reclamo', '', rec ? 'Copiar el reclamo otra vez' : `Reclamar ${colones(r.porReclamar)} a ${esc(sel)}`, rec ? 'sec' : '')}</div>` : ''}`;
+  const rec = misRec().find((x) => x.aseg === sel && x.mes === d.mesLiq && x.estado !== 'pagado'); $('seg').innerHTML = seguirCom();
+  $('sal').innerHTML = `<h3>Le deben <span style="color:var(--verde)">${col(T.porReclamar)}</span> de ${d.mesLiq}</h3><p class="sub">Debían entrar ${col(T.esperada)} y llegaron ${col(T.pagada)}, sumando ${pl(aseguradorasDe(d).length, 'aseguradora')}.</p><div class="filtros" role="group" aria-label="Aseguradora">${aseguradorasDe(d).map((a) => { const x = T.porAseg.find((y) => y.aseg === a); return `<button data-acc="asegsel" data-id="${esc(a)}" aria-pressed="${a === sel}">${esc(a)}: ${x?.porReclamar ? 'debe ' + colones(x.porReclamar) : x ? 'completa' : 'sin pagos'}</button>`; }).join('')}</div>${r.filas.length ? '' : vacio(`No hubo pagos de esta aseguradora en ${d.mesLiq}.`)}<table class="stack" ${r.filas.length ? '' : 'hidden'}><thead><tr><th>Estado</th><th>Póliza</th><th class="n">Esperada</th><th class="n">Pagada</th></tr></thead><tbody>${r.filas.map((f) => `<tr><td><span class="chip ${ESTC[f.estado][1]}">${ESTC[f.estado][0]}</span></td><td><b>${esc(f.poliza)}</b><br>${esc(N(f.poliza))}</td><td class="n">${col(f.esperada)}</td><td class="n">${col(f.pagada)}</td></tr>`).join('')}</tbody></table>${r.errores.length ? `<p class="nota">No se pudo leer: ${r.errores.map(esc).join(' | ')}</p>` : ''}${r.porReclamar ? `<div class="bt">${boton('reclamo', '', rec ? 'Copiar el reclamo otra vez' : `Reclamar ${colones(r.porReclamar)} a ${esc(sel)}`, rec ? 'sec' : '')}</div>` : ''}`;
 }
 // ── Reporte ──
-function textoReporte(d) { const T = tablero(d, HOY), r = conciliarTodo(d); return `Reporte de cartera, 22 de diciembre de 2026\n${st.rol === 'despacho' ? 'Agencia Ficticia del Valle' : agente()}\n\nCartera: ${d.clientes.length} clientes, ${d.polizas.length} pólizas, ${colones(d.polizas.reduce((s, p) => s + p.prima, 0))} en primas al año.\nCobros atrasados: ${T.nAtrasados}, por ${colones(T.atrasado)}.\nRenovaciones en 30 días: ${T.renovar30}.\nTrámites abiertos: ${T.tramites.filter((t) => !t.listo).length}.\nAseguradoras: ${aseguradorasDe(d).join(', ')}.\nComisión de noviembre: entraron ${colones(r.pagada)}, faltan ${colones(r.porReclamar)}.`; }
+function textoReporte(d) { const T = tablero(d, HOY), r = conciliarTodo(d); return `Reporte de cartera, ${hoyLargo}\n${st.rol === 'despacho' ? 'Agencia Ficticia del Valle' : agente()}\n\nCartera: ${d.clientes.length} clientes, ${d.polizas.length} pólizas, ${colones(d.polizas.reduce((s, p) => s + p.prima, 0))} en primas al año.\nCobros atrasados: ${T.nAtrasados}, por ${colones(T.atrasado)}.\nRenovaciones en 30 días: ${T.renovar30}.\nTrámites abiertos: ${T.tramites.filter((t) => !t.listo).length}.\nAseguradoras: ${aseguradorasDe(d).join(', ')}.\nComisión de ${d.mesLiq}: entraron ${colones(r.pagada)}, faltan ${colones(r.porReclamar)}.`; }
 function reporte(cont, d) {
   const ramos = {}; for (const p of d.polizas) ramos[p.ramo] = (ramos[p.ramo] || 0) + p.prima; const l = Object.entries(ramos).sort((a, b) => b[1] - a[1]), t = l.reduce((s, x) => s + x[1], 0);
   if (!l.length) { cont.innerHTML = `<section class="caja">${vacio('Todavía no hay pólizas para el reporte.')}</section>`; return; }
@@ -2559,7 +2596,9 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && paso >= 0) irPaso(-1); const x = e.target.closest('[data-ir]'); if (x && e.key === 'Enter') location.hash = x.dataset.ir; });
 vista.addEventListener('input', (e) => { const k = e.target.dataset.campo; if (!k) return; st.campos[k] = e.target.value; guardar(); if (/^q/.test(k)) pintarCot(); else if (/^liq/.test(k)) pintarCom(); else if (/^c(antes|ahora)$/.test(k)) { st.comparada = null; guardar(); pintarComp(); } else if (k === 'doc') { st.leida = null; st.campos.lfrec = st.campos.lcobro = ''; st.corrige = {}; guardar(); pintarDoc(); } else if (k === 'marca') ponerRol(); else if (k === 'pbusca') { const i = e.target.selectionStart; st.campos.pver = ''; prospectos($('contenido'), mios()); const x = $('f-pbusca'); x.focus(); x.setSelectionRange(i, i); } else if (k === 'buscar') { const i = e.target.selectionStart; clientes($('contenido'), mios()); const n = $('f-buscar'); n.focus(); n.setSelectionRange(i, i); } });
-$('reiniciar').addEventListener('click', () => { const r = st.rol; st = INICIO(); st.rol = r; hoja = null; hojaP = null; doble = { antes: null, ahora: null }; paso = -1; antesDe = null; $('tour').hidden = true; guardar(); anterior = ''; ir(); aviso('Demostración reiniciada'); });
+// El pie dice qué día es y, si los ejemplos se quedaron en otro, cómo ponerlos al día.
+const pieHoy = () => { $('pie-hoy').textContent = `hoy es ${diaSemana(HOY)} ${hoyLargo}.${ancla === HOY ? '' : ` Los ejemplos están armados desde el ${dicho(ancla)}; «Reiniciar la demostración» los pone al día.`}`; };
+$('reiniciar').addEventListener('click', () => { const r = st.rol; ancla = HOY; acomodar(ancla); pieHoy(); st = INICIO(); st.rol = r; hoja = null; hojaP = null; doble = { antes: null, ahora: null }; paso = -1; antesDe = null; $('tour').hidden = true; guardar(); anterior = ''; ir(); aviso('Demostración reiniciada'); });
 
 // ───────── Rutas ─────────
 // Al cambiar de acceso o de rol no se arrastra lo escrito ni lo cargado en el anterior.
@@ -2586,11 +2625,12 @@ function ir(quieto) {
 }
 new MutationObserver(adornar).observe(vista, { childList: true });
 addEventListener('hashchange', () => { ir(); scrollTo({ top: 0 }); });
-try { Object.assign(st, JSON.parse(localStorage.getItem(CLAVE) || '{}')); const i = INICIO(); st.paquete = { ...i.paquete, ...st.paquete }; st.plus = { ...i.plus, ...st.plus }; st.chat = st.chat.filter((x) => !x.espera); } catch {}
+try { const g = leido(); if (!enUso(g)) delete g.reclamos; Object.assign(st, g, { ancla }); const i = INICIO(); st.paquete = { ...i.paquete, ...st.paquete }; st.plus = { ...i.plus, ...st.plus }; st.chat = st.chat.filter((x) => !x.espera); } catch {}
 // Cada versión tiene su propio rol: la de administrador solo entra como administrador; la de despacho nunca.
 st.rol = MODO === 'admin' ? 'admin' : st.rol === 'admin' ? 'agente' : st.rol;
 document.querySelectorAll('.entrar [data-rol]').forEach((b) => { if ((b.dataset.rol === 'admin') !== (MODO === 'admin')) b.remove(); });
 if (MODO === 'admin') document.querySelector('.entrar .et').textContent = 'Administrador · demostración';
+pieHoy();
 ir();
 conectarIA(); prepararDictado();
 
